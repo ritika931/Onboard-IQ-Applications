@@ -116,6 +116,17 @@ th .sort { opacity: .4; margin-left: 4px; }
 th.sorted .sort { opacity: 1; color: var(--hf-btn-blue); }
 td { padding: 12px 16px; border-bottom: 1px solid var(--hf-card-border); white-space: nowrap; vertical-align: top; }
 #tbody tr { cursor: pointer; }
+th.sticky-r, td.sticky-r { position: sticky; right: 0; z-index: 1; background: var(--hf-white); box-shadow: -1px 0 0 var(--hf-card-border); text-align: center; width: 64px; }
+th.sticky-r { background: var(--hf-card-bg); }
+#tbody tr:hover td.sticky-r { background: var(--hf-secondary-bg); }
+.kebab { border: 1px solid transparent; background: none; cursor: pointer; width: 32px; height: 32px; border-radius: 8px; color: var(--hf-text-secondary); font-size: 18px; line-height: 1; }
+.kebab:hover, .kebab[aria-expanded="true"] { background: var(--hf-grey); border-color: var(--hf-light-grey); color: var(--hf-text-quaternary); }
+.row-menu { position: fixed; z-index: 85; min-width: 160px; background: var(--hf-white); border: 1px solid var(--hf-secondary-border); border-radius: 10px; box-shadow: 0 12px 28px rgba(16,24,40,.16); padding: 4px; }
+.row-menu button { display: flex; width: 100%; align-items: center; gap: 8px; padding: 9px 12px; border: none; background: none; border-radius: 6px; cursor: pointer; font-weight: 500; text-align: left; }
+.row-menu button.danger { color: var(--hf-red-text); }
+.row-menu button:hover { background: var(--hf-error-bg); }
+.btn-danger { background: var(--hf-red); border-color: var(--hf-red); color: #fff; }
+.btn-danger:hover:not(:disabled) { background: #d92d20; }
 th.sticky, td.sticky { position: sticky; left: 0; z-index: 1; background: var(--hf-white); box-shadow: 1px 0 0 var(--hf-card-border); }
 th.sticky { background: var(--hf-card-bg); }
 #tbody tr:hover td.sticky { background: var(--hf-secondary-bg); }
@@ -786,6 +797,7 @@ const TABLE = [
   { id: "created", label: "Created on", r: a => `${showDate(a.createdAt)}<div class="cell-sub">${showTime(a.createdAt)}</div>` },
   { id: "last", label: "Last updated on", r: a => `${showDate(a.lastActivityAt)}<div class="cell-sub">${showTime(a.lastActivityAt)}</div>` },
   { id: "idle", label: "Idle for", r: a => { const ms = idleMs(a); return ms < 0 ? blankCell : `<span class="${ms > STALE_DAYS * DAY ? "cell-warn" : ""}">${dur(ms)}</span>`; } },
+  { id: "actions", label: "Action", nosort: true, stickyR: true, r: a => `<button class="kebab" data-menu="${a.applicant_id}" aria-label="Actions for ${a.applicant_id}" aria-haspopup="menu" aria-expanded="false">⋮</button>` },
 ];
 
 function renderKpis(){
@@ -822,14 +834,14 @@ function filterText(q = Q){
 function renderTable(){
   const rows = filtered();
   $("thead").innerHTML = TABLE.map(c => c.nosort
-    ? `<th class="${c.cls || ""} ${c.sticky ? "sticky" : ""}">${c.label}</th>`
-    : `<th data-sort="${c.id}" class="${Q.sort === c.id ? "sorted" : ""} ${c.cls || ""} ${c.sticky ? "sticky" : ""}">${c.label}<span class="sort">${Q.sort === c.id ? (Q.dir === "1" ? "↑" : "↓") : "↕"}</span></th>`).join("");
+    ? `<th class="${c.cls || ""} ${c.sticky ? "sticky" : ""} ${c.stickyR ? "sticky-r" : ""}">${c.label}</th>`
+    : `<th data-sort="${c.id}" class="${Q.sort === c.id ? "sorted" : ""} ${c.cls || ""} ${c.sticky ? "sticky" : ""} ${c.stickyR ? "sticky-r" : ""}">${c.label}<span class="sort">${Q.sort === c.id ? (Q.dir === "1" ? "↑" : "↓") : "↕"}</span></th>`).join("");
   const size = Number(Q.size), pages = Math.max(1, Math.ceil(rows.length / size));
   let page = Math.min(Math.max(1, Number(Q.page) || 1), pages); Q.page = String(page);
   const start = (page - 1) * size;
   const slice = rows.slice(start, start + size);
   $("tbody").innerHTML = slice.length
-    ? slice.map(a => `<tr data-id="${a.applicant_id}">${TABLE.map(c => `<td class="${c.cls || ""} ${c.sticky ? "sticky" : ""}">${c.r(a)}</td>`).join("")}</tr>`).join("")
+    ? slice.map(a => `<tr data-id="${a.applicant_id}">${TABLE.map(c => `<td class="${c.cls || ""} ${c.sticky ? "sticky" : ""} ${c.stickyR ? "sticky-r" : ""}">${c.r(a)}</td>`).join("")}</tr>`).join("")
     : `<tr><td colspan="${TABLE.length}" class="empty">${DATA[Q.issuer].length ? "No applications match these filters." : "This issuer has no applications yet."}</td></tr>`;
   $("pageInfo").textContent = rows.length ? `Showing ${nf(start + 1)}–${nf(Math.min(start + size, rows.length))} of ${nf(rows.length)}` : "0 results";
   $("pageNum").textContent = `${page} / ${pages}`;
@@ -1309,6 +1321,45 @@ function startExport(){
 }
 
 /* ==================================================================
+   ROW ACTIONS — ⋮ menu with Delete (confirmation required)
+   ================================================================== */
+function closeRowMenu(){ document.querySelectorAll(".row-menu").forEach(m => m.remove()); document.querySelectorAll('.kebab[aria-expanded="true"]').forEach(b => b.setAttribute("aria-expanded", "false")); }
+function openRowMenu(btn){
+  const already = btn.getAttribute("aria-expanded") === "true";
+  closeRowMenu(); if (already) return;
+  btn.setAttribute("aria-expanded", "true");
+  const m = document.createElement("div");
+  m.className = "row-menu"; m.setAttribute("role", "menu");
+  m.innerHTML = `<button role="menuitem" class="danger" data-menu-del="${esc(btn.dataset.menu)}">🗑 Delete</button>`;
+  document.body.appendChild(m);
+  const r = btn.getBoundingClientRect();
+  const top = r.bottom + 4 + m.offsetHeight > innerHeight ? r.top - m.offsetHeight - 4 : r.bottom + 4;
+  m.style.top = top + "px"; m.style.left = Math.max(8, r.right - m.offsetWidth) + "px";
+  m.querySelector("button").focus();
+}
+function confirmDelete(id){
+  const a = byId(id); if (!a) return;
+  $("modalRoot").innerHTML = `<div class="modal-backdrop" id="mBack"><div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="dTitle" style="width:min(460px,100%)">
+    <div class="modal-head"><div><h2 id="dTitle">Delete this application?</h2></div><button class="icon-btn" data-del="cancel" aria-label="Close">✕</button></div>
+    <div style="padding:18px 22px;line-height:1.55">
+      <div><b>${esc(applicantName(a))}</b> · <span class="mono">${a.applicant_id}</span></div>
+      <div class="cell-sub" style="margin-top:4px">${statusBadgeApp(a.application_status)} &nbsp;Created ${showDT(a.createdAt)}</div>
+      <p style="margin:14px 0 0">It will be removed from the Applications list and from future exports. This can't be undone.</p>
+    </div>
+    <div class="modal-foot"><span class="toolbar-spacer"></span><button class="btn" data-del="cancel">Cancel</button><button class="btn btn-danger" data-del="${a.applicant_id}">Delete</button></div>
+  </div></div>`;
+  setTimeout(() => document.querySelector('[data-del="cancel"].btn')?.focus(), 20);
+}
+function deleteApplication(id){
+  for (const k in DATA) { const i = DATA[k].findIndex(a => a.applicant_id === id); if (i >= 0) DATA[k].splice(i, 1); }
+  closeExport();
+  toast(`Application ${id} deleted.`, "ok");
+  if (!$("detailView").hidden && detailId === id) navigate(listHref()); else renderList();
+}
+window.addEventListener("scroll", closeRowMenu, true);
+window.addEventListener("resize", closeRowMenu);
+
+/* ==================================================================
    TOASTS, EDIT MODE, EVENTS
    ================================================================== */
 function toast(msg, kind = "info", action){
@@ -1388,6 +1439,12 @@ document.addEventListener("click", e => {
     if (k === "all") setQ({ ...DEFAULT_Q, issuer: Q.issuer }); else if (k === "date") setQ({ from: "", to: "" }); else setQ({ [k]: DEFAULT_Q[k] });
     syncControls(); return;
   }
+  // Row action menu (⋮ → Delete)
+  const mi = t.closest("[data-menu-del]"); if (mi) { const id = mi.dataset.menuDel; closeRowMenu(); confirmDelete(id); return; }
+  const kb = t.closest("[data-menu]"); if (kb) { openRowMenu(kb); return; }
+  if (!t.closest(".row-menu")) closeRowMenu();
+  if (t.id === "mBack" && !X) { closeExport(); return; }
+  const dc = t.closest("[data-del]"); if (dc) { const a = dc.dataset.del; if (a === "cancel") closeExport(); else deleteApplication(a); return; }
   const tr = t.closest("#tbody tr[data-id]");
   if (tr && !t.closest("a")) { const href = detailHref(tr.dataset.id); if (e.metaKey || e.ctrlKey) openNewTab(href); else navigate(href); return; }
   // detail
@@ -1424,7 +1481,7 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("auxclick", e => { const tr = e.target.closest("#tbody tr[data-id]"); if (e.button === 1 && tr && !e.target.closest("a")) openNewTab(detailHref(tr.dataset.id)); });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { if (X) closeExport(); else closeCentre(); }
+  if (e.key === "Escape") { if (document.querySelector(".row-menu")) { closeRowMenu(); return; } if (X || $("modalRoot").innerHTML) closeExport(); else closeCentre(); }
   if ((e.key === "Enter" || e.key === " ") && e.target.closest(".kpi")) { e.preventDefault(); e.target.closest(".kpi").click(); }
 });
 // drag to reorder selected columns

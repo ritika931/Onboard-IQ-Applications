@@ -597,6 +597,103 @@ body.editing .edit-banner { display: block; }
 .wf-key { display: inline-block; width: 14px; height: 12px; border-radius: 3px; border: 1px solid var(--hf-secondary-border); vertical-align: -1px; }
 .wf-key.ui { border-left: 4px solid var(--hf-btn-blue); background: #fff; } .wf-key.tp { border-left: 4px solid #7a5af8; background: #fcfaff; }
 .wf-key.sys { border-style: dashed; background: #f9fafb; } .wf-key.dec { background: #fffaeb; border-color: #f5b971; transform: rotate(45deg); width: 11px; height: 11px; }
+.wf-node { position: relative; }
+.wf-edit { position: absolute; top: 6px; right: 6px; border: 1px solid var(--hf-secondary-border); background: #fff; color: var(--hf-btn-blue); font: inherit; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px; cursor: pointer; opacity: .85; }
+.wf-edit:hover, .wf-edit:focus-visible { opacity: 1; background: var(--hf-label-bg); border-color: var(--hf-blue-secondary); }
+.wf-node .wf-head { padding-right: 52px; }
+.jx-secwrap { display: grid; grid-template-columns: 230px minmax(0, 1fr) 320px; gap: 14px; align-items: start; }
+.jx-seclist { border: 1px solid var(--hf-card-border); border-radius: 10px; padding: 8px; max-height: 640px; overflow-y: auto; position: sticky; top: 70px; }
+.jx-seclist .jx-panel-sec { margin: 8px 6px 4px; }
+.jx-secbtn { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; text-align: left; border: none; background: none; padding: 7px 8px; border-radius: 8px; cursor: pointer; font: inherit; color: var(--hf-text-grey); }
+.jx-secbtn b { display: block; font-weight: 500; font-size: 13px; line-height: 1.3; }
+.jx-secbtn small { display: block; font-size: 11px; color: var(--hf-text-secondary); }
+.jx-secbtn:hover { background: var(--hf-grey); }
+.jx-secbtn.on { background: var(--hf-label-bg); color: var(--hf-btn-blue); } .jx-secbtn.on b { font-weight: 600; }
+.jx-secbtn.adv { margin-top: 8px; border-top: 1px solid var(--hf-card-border); border-radius: 0 0 8px 8px; padding-top: 10px; }
+.jx-secdot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: #17b26a; }
+.jx-secdot.w { background: #f79009; } .jx-secdot.e { background: #f04438; }
+.jx-sechead { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 8px; }
+.jx-sechead b { color: var(--hf-text-quaternary); font-size: 15px; }
+.jx-sechead .jx-caps { margin: 0; }
+.jx-secside { position: sticky; top: 70px; }
+.jx-secphone { height: 430px; overflow: hidden; display: flex; justify-content: center; }
+.jx-secphone > .phone { transform: scale(.62); transform-origin: top center; }
+@media (max-width: 1250px) { .jx-secwrap { grid-template-columns: 210px minmax(0, 1fr); } .jx-secside { grid-column: 1 / -1; position: static; } }
+@media (max-width: 760px) { .jx-secwrap { grid-template-columns: 1fr; } .jx-seclist { position: static; max-height: 240px; } }
+.jx-ai { margin-bottom: 10px; }
+.jx-ai-bar { display: flex; align-items: center; gap: 8px; border: 1.5px solid #c7d7fe; background: linear-gradient(90deg, #f5f8ff, #fff); border-radius: 10px; padding: 5px 5px 5px 12px; }
+.jx-ai-bar:focus-within { border-color: var(--hf-btn-blue); box-shadow: 0 0 0 3px var(--hf-label-bg); }
+.jx-ai-ico { color: #6172f3; font-size: 15px; }
+.jx-ai-bar input { flex: 1; border: none; outline: none; background: transparent; font: inherit; font-size: 13.5px; color: var(--hf-text-quaternary); min-width: 0; }
+.jx-ai-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 7px 0 0; }
+.jx-ai-chips button { border: 1px solid var(--hf-card-border); background: #fff; border-radius: 14px; padding: 3px 10px; font: inherit; font-size: 12px; color: var(--hf-text-grey); cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jx-ai-chips button:hover { border-color: #c7d7fe; color: var(--hf-btn-blue); }
+.jx-ai-card { margin-top: 8px; border: 1px solid #c7d7fe; background: #f8faff; border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+.jx-ai-card b { color: var(--hf-text-quaternary); }
+.jx-ai-card.err { border-color: var(--hf-warning-bg); background: #fffcf2; }
+.jx-ai-diff { margin-top: 8px; } .jx-ai-diff summary { cursor: pointer; font-size: 12.5px; color: var(--hf-btn-blue); }
+.jx-ai-diff pre { margin: 6px 0 0; max-height: 220px; overflow: auto; background: #fff; border: 1px solid var(--hf-card-border); border-radius: 8px; padding: 8px; font-size: 11.5px; line-height: 1.5; }
+.jx-ai-diff .da { background: #ecfdf3; color: #067647; display: inline-block; width: 100%; }
+.jx-ai-diff .dr { background: #fef3f2; color: #b42318; display: inline-block; width: 100%; text-decoration: line-through; text-decoration-color: rgba(180,35,24,.35); }
+.jx-ai-diff .dg { color: var(--hf-light-grey); }
+/* APB phone (Figma: Credit Card / Customer) */
+.phone-in.apb { background: linear-gradient(180deg, #ecebfd 0%, #f4f3ff 55%, #f7f6ff 100%); color: #1d1d27; }
+.apb-status { display: flex; justify-content: space-between; padding: 10px 18px 2px; font-size: 11px; color: #1d1d27; } .apb-status span { letter-spacing: 1px; font-size: 9px; }
+.apb-head { display: flex; align-items: center; gap: 8px; padding: 8px 14px 6px; }
+.apb-back { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #c9c7e8; display: grid; place-items: center; font-size: 14px; flex-shrink: 0; background: rgba(255,255,255,.4); }
+.apb-title { flex: 1; text-align: center; font-weight: 700; font-size: 15px; color: #1d1d27; } .apb-title .ip { display: inline-block; width: auto; }
+.apb-steps { display: flex; align-items: flex-start; padding: 6px 14px 8px; }
+.apb-steps em { flex: 1; height: 1.5px; background: #c9c7e8; margin-top: 10px; }
+.apb-st { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 54px; text-align: center; }
+.apb-st i { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #c9c7e8; background: #fff; font-style: normal; font-size: 10px; font-weight: 700; display: grid; place-items: center; color: #55546b; }
+.apb-st.on i { color: #fff; } .apb-st.done i { background: #13a89e; border-color: #13a89e; color: #fff; }
+.apb-st span { font-size: 9.5px; line-height: 1.15; color: #3c3b4f; }
+.phone-in.apb .ph-body { padding: 4px 14px 10px; }
+.apb-sub { font-size: 12px; color: #55546b; text-align: center; margin: 0 0 8px; line-height: 1.4; }
+.apb-h1 { font-size: 18px; font-weight: 700; margin: 6px 0 4px; color: #1d1d27; }
+.apb-cards { position: relative; height: 150px; margin: 4px auto 10px; width: 210px; }
+.apb-card { position: absolute; left: 18px; top: 10px; width: 150px; height: 128px; border-radius: 10px; background: radial-gradient(120% 80% at 50% 110%, #3a3a3a 0 30%, transparent 31%), linear-gradient(160deg, #2b2b2b, #0c0c0c); box-shadow: 0 8px 18px rgba(0,0,0,.25); transform: rotate(-4deg); color: #fff; padding: 9px; font-size: 7px; }
+.apb-card.back { left: 52px; top: 2px; transform: rotate(6deg); background: linear-gradient(160deg, #1f1f1f, #000); }
+.apb-logo { font-weight: 700; font-size: 8px; line-height: 1; } .apb-logo small { font-weight: 500; font-size: 5.5px; }
+.apb-ssfb { position: absolute; right: 9px; top: 9px; font-weight: 700; color: #fff; } .apb-ssfb::first-letter { color: #f68b1f; }
+.apb-chip { position: absolute; left: 10px; top: 38px; width: 16px; height: 12px; border-radius: 2px; background: linear-gradient(135deg, #e8d28a, #b89a46); }
+.apb-nfc { position: absolute; right: 12px; top: 38px; font-size: 8px; }
+.apb-name { position: absolute; left: 10px; bottom: 8px; font-size: 6px; letter-spacing: .5px; }
+.apb-box { background: #fff; border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(40,36,110,.06); border: 1px solid #ecebfa; }
+.apb-lbl { font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #6b6a80; margin-bottom: 8px; }
+.apb-field { margin-bottom: 9px; } .apb-field label { display: block; font-size: 10.5px; color: #55546b; margin-bottom: 4px; }
+.apb-field small { display: block; font-size: 9.5px; color: #8a89a0; margin-top: 3px; }
+.apb-in { border: 1px solid #c9c8d6; border-radius: 8px; padding: 9px 10px; font-size: 11.5px; color: #9a99ab; display: flex; justify-content: space-between; align-items: center; gap: 6px; background: #fff; }
+.apb-in.pre { background: #f1f1f5; color: #3c3b4f; } .apb-in.dashed { border-style: dashed; justify-content: center; color: #55546b; padding: 14px; }
+.apb-otp { display: flex; gap: 6px; } .apb-otp i { flex: 1; height: 34px; border: 1px solid #c9c8d6; border-radius: 8px; background: #fff; }
+.apb-pill { font-size: 10.5px; text-align: center; color: #55546b; background: rgba(255,255,255,.6); border-radius: 12px; padding: 4px 10px; margin: 0 auto 10px; width: fit-content; }
+.apb-ben { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .apb-ben div { background: #f3f2ff; border-radius: 10px; padding: 8px; font-size: 10.5px; font-weight: 600; color: #2d2c45; line-height: 1.3; }
+.apb-faqbox { padding: 10px 12px; }
+.apb-faqhead { display: flex; align-items: center; gap: 10px; } .apb-faqhead b { display: block; font-size: 12.5px; } .apb-faqhead small { display: block; font-size: 10px; color: #6b6a80; }
+.apb-faqhead > div { flex: 1; }
+.apb-q { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #2fa8ff, #1a6ce8); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.apb-q.red { background: linear-gradient(135deg, #ff7a7a, #e5243b); }
+.apb-chev { color: #1a6ce8; font-size: 18px; }
+.apb-faq { border-top: 1px solid #ecebfa; padding: 7px 0 0; margin-top: 7px; } .apb-faq b { display: block; font-size: 11px; font-weight: 600; } .apb-faq small { display: block; font-size: 10px; color: #6b6a80; line-height: 1.35; margin-top: 2px; }
+.apb-powered { text-align: center; font-size: 10px; color: #55546b; margin: 4px 0 6px; }
+.apb-note { font-size: 10.5px; color: #6b6a80; margin: -4px 0 10px; line-height: 1.4; }
+.apb-foot { border-top: 1px solid #dddcf0; background: rgba(255,255,255,.55); padding: 9px 14px 14px; }
+.apb-tnc { display: flex; gap: 7px; font-size: 10px; color: #3c3b4f; margin-bottom: 8px; line-height: 1.35; align-items: flex-start; }
+.apb-chk { width: 14px; height: 14px; border-radius: 3px; background: #1a6ce8; color: #fff; font-size: 9px; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; }
+.apb-cta { background: #000; color: #fff; text-align: center; font-weight: 700; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; border-radius: 8px; padding: 11px; }
+.apb-cta.ghost { background: #e6e5fb; color: #1d1d27; }
+.apb-btns { display: flex; gap: 8px; margin-top: 14px; } .apb-btns .apb-cta { flex: 1; }
+.apb-ok { width: 54px; height: 54px; border-radius: 50%; margin: 14px auto 8px; background: linear-gradient(135deg, #7ad97e, #33b049); color: #fff; font-size: 26px; display: grid; place-items: center; }
+.apb-success { background: linear-gradient(180deg, #fde8dc 0%, #f4f3ff 60%) !important; }
+.apb-state { width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center; padding: 0 6px; }
+.apb-state h3, .apb-sheet h3 { font-size: 16px; font-weight: 700; margin: 0 0 6px; color: #1d1d27; line-height: 1.3; }
+.apb-state p, .apb-sheet p { font-size: 11.5px; color: #55546b; margin: 0; line-height: 1.45; }
+.apb-ico { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 24px; font-weight: 700; margin: 0 auto 12px; }
+.apb-ico.err { background: radial-gradient(circle at 30% 30%, #ff8a8a, #e5243b); box-shadow: 0 6px 14px rgba(229,36,59,.3); }
+.apb-ico.warn { background: radial-gradient(circle at 30% 30%, #ffc27a, #ff7a3d); box-shadow: 0 6px 14px rgba(255,122,61,.3); }
+.apb-sheet { position: relative; background: linear-gradient(180deg, #f2f1ff, #fff 40%); border-radius: 18px 18px 0 0; padding: 10px 16px 18px; text-align: center; }
+.apb-x { position: absolute; right: 14px; top: 12px; width: 22px; height: 22px; border-radius: 50%; background: #e1e0f5; font-size: 10px; display: grid; place-items: center; color: #3c3b4f; }
+.phone-in.apb .ph-sheet-wrap .ip { width: 100%; }
 .jx-head2 { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
 .jx-head2 h1 { margin: 0; font-size: 22px; color: var(--hf-text-quaternary); font-weight: 600; }
 .jx-copy { margin-left: 4px; border: none; background: none; cursor: pointer; color: var(--hf-text-secondary); padding: 0 2px; font-size: 13px; }
@@ -633,6 +730,68 @@ body.editing .edit-banner { display: block; }
 body.jx-mode #exportsBtn, body.jx-mode .demo-panel, body.jx-mode #demoBtn { display: none !important; }
 #jxDrawer { width: min(460px, 100vw); z-index: 60; }
 #jxOverlay { z-index: 55; }
+/* journey page v2 */
+.jx-h { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.jx-h-title { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.jx-h-title h1 { margin: 0 4px 0 0; font-size: 22px; color: var(--hf-text-quaternary); font-weight: 600; }
+.jx-h-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin-top: 6px; font-size: 13px; color: var(--hf-text-secondary); }
+.jx-h-meta > span:not(:last-child)::after, .jx-h-meta > span + .btn-link::before { content: "·"; margin: 0 8px; color: var(--hf-light-grey); }
+.jx-h-meta .btn-link { padding: 0; font-size: 13px; cursor: pointer; }
+.jx-h > div:first-child { flex: 1 1 0; }
+.jx-h-act { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+.jx-as { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--hf-text-secondary); border: 1px dashed #d9d6fe; background: #faf9ff; border-radius: 8px; padding: 3px 4px 3px 9px; }
+.jx-as select { border: none; background: transparent; font: inherit; font-size: 12.5px; color: #5925dc; font-weight: 600; max-width: 330px; cursor: pointer; }
+.jx-rbanner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px; }
+.jx-rbanner b { display: block; margin-bottom: 1px; }
+.jx-rbanner.review { background: #f4f3ff; border: 1px solid #d9d6fe; color: #3e1c96; }
+.jx-rbanner.rejected { background: #fef3f2; border: 1px solid #fecdca; color: #912018; }
+.jx-rbanner-act { display: flex; gap: 6px; }
+.jx-edtop { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.jx-sum { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--hf-text-quaternary); }
+.jx-edtop-act { display: flex; gap: 6px; align-items: center; }
+.jx-ed { display: grid; grid-template-columns: 210px minmax(0, 1fr) 290px; gap: 16px; align-items: start; }
+.jx-ed .jx-seclist { max-height: 680px; }
+.jx-edmain { min-width: 0; }
+.jx-edmain .jx-sechead { display: flex; gap: 10px; align-items: baseline; margin-bottom: 8px; justify-content: flex-start; }
+.jx-edmain .jx-ai-bar { margin-bottom: 8px; }
+.jx-edside { position: sticky; top: 70px; }
+.jx-phonebar { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; }
+.jx-stsel { flex: 1; min-width: 0; height: 30px; font-size: 12.5px; padding: 0 8px; }
+.jx-edside .jx-secphone { height: 500px; }
+.jx-edside .jx-secphone > .phone { transform: scale(.72); }
+.jx-insp-hint { text-align: center; margin-top: 4px; }
+.jx-ta[readonly] { background: #f9fafb; color: var(--hf-text-grey); }
+@media (max-width: 1280px) { .jx-ed { grid-template-columns: 190px minmax(0, 1fr); } .jx-edside { grid-column: 1 / -1; position: static; } }
+@media (max-width: 760px) { .jx-ed { grid-template-columns: 1fr; } }
+.jx-quote { border-left: 3px solid var(--hf-secondary-border); padding: 6px 10px; background: var(--hf-grey); border-radius: 0 8px 8px 0; font-size: 13.5px; }
+.jx-quote.bad { border-left-color: var(--hf-red); background: #fef3f2; }
+.btn-danger-ghost { color: var(--hf-red-text); border-color: #fecdca; }
+.btn-danger-ghost:hover:not(:disabled) { background: #fef3f2; }
+.jx-simov { position: fixed; inset: 0; z-index: 400; background: #f2f4f7; }
+.jx-simov iframe { width: 100%; height: 100%; border: 0; }
+.jx-simov > .btn { position: absolute; top: 10px; right: 14px; z-index: 2; }
+.jx-tawrap { flex: 1; position: relative; min-width: 0; display: flex; }
+.jx-tawrap .jx-ta { position: relative; z-index: 1; background: transparent !important; }
+.jx-hl, .jx-hl-lbl { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.jx-hl { z-index: 0; } .jx-hl-lbl { z-index: 2; }
+.jx-hl > div, .jx-hl-lbl > div { position: absolute; inset: 0; }
+.jx-hl-u { position: absolute; left: 0; width: 4000px; border-left: 3px solid; }
+.jx-hl-u.ok { background: rgba(18,183,106,.10); border-color: #12b76a; }
+.jx-hl-u.warn { background: rgba(247,144,9,.13); border-color: #f79009; }
+.jx-hl-u.block { background: rgba(240,68,56,.12); border-color: #f04438; }
+.jx-hl-del { position: absolute; left: 0; width: 4000px; border-top: 2px dashed #12b76a; }
+.jx-hl-del.warn { border-color: #f79009; } .jx-hl-del.block { border-color: #f04438; }
+.jx-hl-l { position: absolute; right: 18px; font: 600 10.5px/16px Inter, system-ui, sans-serif; padding: 0 7px; border-radius: 9px; background: #fff; border: 1px solid; white-space: nowrap; box-shadow: 0 1px 2px rgba(16,24,40,.06); }
+.jx-hl-l.ok { color: #067647; border-color: #abefc6; }
+.jx-hl-l.warn { color: #b54708; border-color: #fedf89; }
+.jx-hl-l.block { color: #b42318; border-color: #fecdca; }
+.jx-hl-l.del { color: #067647; border-color: #abefc6; border-style: dashed; }
+.jx-hl-l.del.warn { color: #b54708; border-color: #fedf89; } .jx-hl-l.del.block { color: #b42318; border-color: #fecdca; }
+.jx-hl-tip { position: fixed; z-index: 500; max-width: 320px; background: #101828; color: #fff; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; line-height: 1.4; pointer-events: none; box-shadow: 0 8px 24px rgba(16,24,40,.25); }
+.jx-hl-tip > div + div { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.15); }
+.jx-hl-tip b { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; }
+.jx-hl-tip .ok b { color: #75e0a7; } .jx-hl-tip .warn b { color: #fec84b; } .jx-hl-tip .block b, .jx-hl-tip .del b { color: #fda29b; }
+.jx-hl-tip small { display: block; color: #d0d5dd; margin-top: 2px; font-size: 11.5px; }
 </style>
 </head>
 <body>
@@ -1072,7 +1231,7 @@ function parseHash(){
   if (!ISSUERS[Q.issuer]) Q.issuer = "SSFB";
   if (path === "/journeys") return { name: "journeys" };
   const jm = path.match(/^\/journeys\/([^/]+)$/);
-  if (jm) return { name: "journey", id: decodeURIComponent(jm[1]), tab: p.get("tab") || "workflow" };
+  if (jm) return { name: "journey", id: decodeURIComponent(jm[1]), tab: p.get("tab") || "config" };
   const m = path.match(/^\/applications\/([^/]+)$/);
   return m ? { name: "detail", id: decodeURIComponent(m[1]) } : { name: "list" };
 }
@@ -2395,14 +2554,14 @@ const JX_JOURNEYS = [
   buildJourney({ id: "jny_apb_ssfb_self", programId: "prg_apb_ssfb_fdcard", name: "Self", channel: "Airtel Thanks app (PWA)", mode: "Self-serve",
     status: "Live", desc: "Customer applies inside the Airtel Thanks app. Branches for ETB (No PAN, Partial KYC, Full KYC) and NTB customers.",
     settings: { eligibility: { minAge: 21, maxAge: 60 }, fallbacks: {}, otp: { length: 6, resendAfterSec: 30, maxAttempts: 3 }, product: { fdMin: 5000, fdMax: 500000, limitPct: 90 } },
-    theme: { primaryColor: "#E40000", logoUrl: "https://cdn.airtel.in/brand/apb-logo.svg", headerStyle: "light" },
+    theme: { primaryColor: "#1A6CE8", logoUrl: "https://cdn.airtel.in/brand/apb-logo.svg", headerStyle: "light" },
     bounds: { minAge: [18, 80], maxAge: [18, 80] }, apps30: 18420, conv: 31.4, screens: apbSelfScreens(), flow: APB_SELF_FLOW,
     extraStates: [stt("hard_reject", "error", "APPLICATION_STATUS_FETCH_2", "We can't offer you a card right now", "Your application didn't meet Suryoday's eligibility criteria. You can apply again after 90 days.", "Close", "exit")],
     funnel: [100, 88, 62, 18, 80, 58, 52, 49, 46, 9, 44, 41, 39, 36, 35, 33.1] }),
   buildJourney({ id: "jny_apb_ssfb_assisted", programId: "prg_apb_ssfb_fdcard", name: "Assisted", channel: "Airtel agent app", mode: "Agent-led",
     status: "Live", desc: "An Airtel agent onboards the customer with fingerprint eKYC and pays via agent MPIN.",
     settings: { eligibility: { minAge: 21, maxAge: 60 }, fallbacks: { aadhaarUpload: true, upiPayment: false }, otp: { length: 6, resendAfterSec: 30, maxAttempts: 3 }, product: { fdMin: 5000, fdMax: 200000, limitPct: 90 } },
-    theme: { primaryColor: "#E40000", logoUrl: "https://cdn.airtel.in/brand/apb-logo.svg", headerStyle: "light" },
+    theme: { primaryColor: "#1A6CE8", logoUrl: "https://cdn.airtel.in/brand/apb-logo.svg", headerStyle: "light" },
     bounds: { minAge: [18, 80], maxAge: [18, 80] }, apps30: 9310, conv: 52.8, screens: ssfbScreens(true),
     funnel: [100, 96, 93, 90, 81, 78, 76, 74, 71, 69, 61, 57, 55.6, 55.4, 55.2] }),
   buildJourney({ id: "jny_fkw_quid_pwa", programId: "prg_fkw_bnpl_01", name: "Retailer PWA", channel: "Flipkart Wholesale app (PWA)", mode: "Self-serve",
@@ -2829,7 +2988,7 @@ function renderJourneys() {
           <td><b style="font-weight:500;color:var(--hf-text-quaternary)">${esc(j.name)}</b><div class="cell-sub">${esc(j.journeyType)} · ${esc(j.productType)}</div></td>
           <td style="white-space:nowrap"><span class="mono">${j.id}</span>${jxCopyBtn(j.id)}</td>
           <td>${esc(p.programName)}<div class="cell-sub">${esc(p.clientShort)} × ${esc(p.issuerName)}</div></td>
-          <td>${jxStatusBadge(j)}<div class="cell-sub">${v ? "Live version v" + v.v : "Not published"}</div>${jxDirty(j) ? `<div style="margin-top:4px"><span class="badge b-blue">Unpublished edits</span></div>` : ""}</td>
+          <td>${jxStatusBadge(j)}<div class="cell-sub">${v ? "Live version v" + v.v : "Not published"}</div>${jxOpenCr(j) ? `<div style="margin-top:4px"><span class="badge b-purple">In review · ${jxOpenCr(j).id}</span></div>` : jxDirty(j) ? `<div style="margin-top:4px"><span class="badge b-blue">Unpublished edits</span></div>` : ""}</td>
           <td>${showDate(j.createdAt)}<div class="cell-sub">${esc(jxShortUser(j.createdBy))}</div></td>
           <td>${v ? ago(v.at) + `<div class="cell-sub">${esc(jxShortUser(v.by))}</div>` : ago(j.createdAt)}</td>
           <td style="text-align:right"><button class="kebab" data-jxg="menu" data-id="${j.id}" aria-label="Actions for ${esc(j.name)}" aria-haspopup="menu" aria-expanded="false">⋮</button></td>
@@ -2847,7 +3006,7 @@ function jxOpenMenu(btn) {
   btn.setAttribute("aria-expanded", "true"); window.__menuAt = Date.now();
   const id = btn.dataset.id, m = document.createElement("div");
   m.className = "row-menu jx-menu"; m.setAttribute("role", "menu");
-  m.innerHTML = `<button role="menuitem" data-jxg="edit-details" data-id="${id}">✎ Edit details</button><button role="menuitem" data-jxg="view-flow" data-id="${id}">⇢ View workflow</button>`;
+  m.innerHTML = `<button role="menuitem" data-jxg="edit-details" data-id="${id}">✎ Edit details</button><button role="menuitem" data-jxg="view-flow" data-id="${id}">⇢ View workflow</button><button role="menuitem" data-jxg="sim" data-id="${id}">▶ Simulate journey</button>`;
   document.body.appendChild(m);
   const r = btn.getBoundingClientRect();
   m.style.top = (r.bottom + 4 + m.offsetHeight > innerHeight ? r.top - m.offsetHeight - 4 : r.bottom + 4) + "px";
@@ -2985,7 +3144,7 @@ function renderJourney(id, tab) {
       <div id="jxTab" style="padding:16px 20px 20px"></div>
     </div>`;
   $("crumbs").innerHTML = `Product Setup / <a href="#/journeys">Onboarding Journeys</a> / <b>${esc(jxTitle(j))}</b>`;
-  ({ workflow: jxWorkflow, config: jxConfig, versions: jxVersions })[tab](j);
+  ({ workflow: jxWorkflow, config: jxEditTab, versions: jxVersions })[tab](j);
 }
 
 /* ---------------- FLOW ---------------- */
@@ -3015,6 +3174,7 @@ function jxWorkflow(j) {
       const k = idx(it.s); if (k < 0) return ""; lastS = it.s;
       const s = cfg.screens[k], m = R.screens[s.id];
       return `<div class="wf-node ${m.kind}" data-node="${s.id}" tabindex="0" role="button" aria-label="Step: ${esc(s.title)}">
+        <button class="wf-edit" data-jx="edit-screen" data-sid="${s.id}" title="Edit this screen" aria-label="Edit ${esc(s.title)}">✎ Edit</button>
         <div class="wf-head"><span class="wf-num">${k + 1}</span><b>${esc(s.title)}</b></div>
         ${m.code ? `<div class="wf-code mono">${esc(m.code)}</div>` : ""}
         <div class="wf-tags">${m.kind === "thirdparty" ? `<span class="badge b-purple">Partner · ${esc((m.vendor || "").split(" (")[0])}</span>` : m.kind === "system" ? `<span class="badge b-grey">Automatic</span>` : ""}${m.sequenceLocked ? `<span class="jx-fixed">${JX_LOCK} Fixed</span>` : ""}${JXS.funnel && fun && fun[k] != null ? `<span class="badge b-blue">${fun[k]}% reach</span>` : ""}</div>
@@ -3063,7 +3223,7 @@ function jxWorkflow(j) {
       ${j.funnel ? `<label style="display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer"><input type="checkbox" id="jxFunnel" ${JXS.funnel ? "checked" : ""}> Show % of applicants reaching each step</label>` : ""}
     </div>
     ${top ? `<div class="wf-paths"><span class="cell-sub" style="margin:0">Highlight a path:</span><button class="jx-pathbtn ${!path ? "on" : ""}" data-jx="wf-path" data-p="">All</button>${top.br.map(b => `<button class="jx-pathbtn ${path === b.pk ? "on" : ""}" data-jx="wf-path" data-p="${b.pk}">${esc(b.l)}</button>`).join("")}</div>` : ""}
-    <div class="cell-sub" style="margin:0 0 10px">${cfg.screens.length} screens and ${nStates} loader, warning and error states. Click a screen to see its fields, APIs, and loader, warning and error screens.</div>
+    <div class="cell-sub" style="margin:0 0 10px">${cfg.screens.length} screens and ${nStates} loader, warning and error states. Click ✎ Edit on a screen to change it, or click the screen for its fields, APIs and error screens.</div>
     <div class="wf-wrap"><div class="wf-zoom" role="group" aria-label="Zoom"><button data-jx="wf-zoom" data-z="-">−</button><span id="wfZoomVal">${Math.round((JXS.wfZoom || 1) * 100)}%</span><button data-jx="wf-zoom" data-z="+">+</button><button data-jx="wf-zoom" data-z="fit">Fit</button></div><div class="wf" style="zoom:${JXS.wfZoom || 1}">${seq(flow)}</div></div>`;
   const fz = $("jxFunnel"); if (fz) fz.onchange = e => { JXS.funnel = e.target.checked; jxWorkflow(j); };
   jxWfBars();
@@ -3166,16 +3326,343 @@ function jxTryList(j) {
   t.push(["Change OTP length", c => { c.settings.otp.length = 4; }]);
   return t;
 }
-function jxConfig(j) {
-  const text = jxDraftText(j), v = j.versions[0];
+/* ---------------- EDIT BY SCREEN ----------------
+   The Edit tab opens one part of the config at a time: a screen, the settings, the theme or the
+   shared states. Edits are written back into the full draft, so checks, undo, preview and submit
+   all work on the whole journey. "Full JSON" keeps the advanced editor. */
+JXS.sec = {};
+function jxSecKey(j) { return JXS.sec[j.id] || ("screen:" + jxLive(j).screens[0].id); }
+function jxSecGet(cfg, key) {
+  if (key.startsWith("screen:")) { const i = cfg.screens.findIndex(s => s && s.id === key.slice(7)); return i < 0 ? undefined : cfg.screens[i]; }
+  if (key === "settings") return cfg.settings;
+  if (key === "theme") return cfg.theme;
+  if (key === "shared") return cfg.commonStates || [];
+}
+function jxSecSet(cfg, key, v) {
+  if (key.startsWith("screen:")) { const i = cfg.screens.findIndex(s => s && s.id === key.slice(7)); cfg.screens[i] = v; }
+  else if (key === "settings") cfg.settings = v;
+  else if (key === "theme") cfg.theme = v;
+  else if (key === "shared") cfg.commonStates = v;
+}
+// which checks belong to a section, and the needles that find them inside the section's own text
+function jxSecItems(an, key) {
+  return an.items.filter(it => {
+    const l = it.loc || [];
+    if (key.startsWith("screen:")) { const sid = key.slice(7); return (it.mark && it.mark.startsWith(sid + ":")) || l.includes(`"id": "${sid}"`); }
+    if (key === "settings") return ['"eligibility"', '"fallbacks"', '"otp"', '"product"', '"settings"'].includes(l[0]) || (it.code === "W3" && false);
+    if (key === "theme") return l[0] === '"theme"';
+    if (key === "shared") return (it.mark || "").startsWith("__common:") || l[0] === '"commonStates"';
+    return false;
+  });
+}
+function jxSecLine(text, key, it) {
+  let l = [...(it.loc || [])];
+  if (key.startsWith("screen:")) { const k = l.indexOf(`"id": "${key.slice(7)}"`); l = k >= 0 ? l.slice(k + 1) : []; }
+  else l = l.filter(n => n !== '"settings"' && n !== '"theme"' && n !== '"commonStates"');
+  return l.length ? jxLocate(text, l) : 1;
+}
+function jxSecLabel(cfg, key) {
+  if (key.startsWith("screen:")) { const s = jxSecGet(cfg, key); return s ? s.title : key.slice(7); }
+  return { settings: "Eligibility and settings", theme: "Theme", shared: "Shared screens", full: "Full JSON" }[key];
+}
+function jxSecEditor(j) {
+  const key = jxSecKey(j), live = jxLive(j);
+  const an = JXS.an = analyze(j, live, jxDraftText(j)); an.jid = j.id;
+  if (!an.cfg) { JXS.sec[j.id] = "full"; return jxConfig(j); }   // a syntax error can only be fixed in the full editor
+  const cfg = an.cfg, R = j.registry, v = j.versions[0];
+  const val = jxSecGet(cfg, key);
+  if (val === undefined) { JXS.sec[j.id] = "screen:" + cfg.screens[0].id; return jxSecEditor(j); }
+  const dot = k => { const its = jxSecItems(an, k); if (!its.length) return ""; const sev = its.some(i => i.sev === "block") ? "e" : its.some(i => i.sev === "warn") ? "w" : "ok"; return `<span class="jx-secdot ${sev}"></span>`; };
+  const item = (k, label, sub) => `<button class="jx-secbtn ${k === key ? "on" : ""}" data-jx="sec" data-k="${k}"><span><b>${esc(label)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span>${dot(k)}</button>`;
   $("jxTab").innerHTML = `
     <div class="jx-toolbar">
       <div class="jx-sumrow" id="jxSum"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <span class="jx-undo"><button class="btn" data-jx="undo" id="jxUndo" title="Undo (Ctrl+Z)" aria-label="Undo">↶ Undo</button><button class="btn" data-jx="redo" id="jxRedo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷ Redo</button></span>
         <button class="btn" data-jx="reset">Discard all</button>
-        <button class="btn" data-jx="preview">Preview</button>
-        <button class="btn btn-primary" data-jx="submit" id="jxSubmit">Submit</button>
+        <button class="btn btn-primary" data-jx="submit" id="jxSubmit">${jxOpenCr(j) ? "In review" : "Submit for review"}</button>
+      </div>
+    </div>
+    <div class="jx-secwrap">
+      <nav class="jx-seclist" aria-label="Parts of the journey">
+        <div class="jx-panel-sec">Screens</div>
+        ${cfg.screens.map((s, i) => item("screen:" + s.id, `${i + 1}. ${s.title}`, R.screens[s.id] && R.screens[s.id].kind !== "ui" ? (R.screens[s.id].kind === "system" ? "Automatic" : "Partner screen") : "")).join("")}
+        <div class="jx-panel-sec">Journey</div>
+        ${item("settings", "Eligibility and settings")}${item("theme", "Theme")}${(cfg.commonStates || []).length ? item("shared", "Shared screens", "Errors that can show on any step") : ""}
+        <button class="jx-secbtn adv" data-jx="sec" data-k="full"><span><b>{ } Full JSON</b><small>Advanced: the whole config</small></span></button>
+      </nav>
+      <div class="jx-secmain">
+        <div class="jx-sechead"><div><b>${esc(jxSecLabel(cfg, key))}</b><div class="cell-sub mono" style="margin:2px 0 0">${key.startsWith("screen:") ? `screens › ${esc(key.slice(7))}` : key === "shared" ? "commonStates" : esc(key)}</div></div>
+          <div class="jx-caps">${jxSecCaps(j, cfg, key).map(([sv, t]) => jxPill(sv, t)).join("")}</div></div>
+        <div class="jx-ai">
+          <form class="jx-ai-bar" data-jxform="ai" autocomplete="off"><span class="jx-ai-ico" aria-hidden="true">✦</span><input id="jxAiIn" placeholder="Describe a change, e.g. ${esc(jxAiChips(j, cfg, key)[0] || "Change the button to Continue")}" aria-label="Describe a change"><button class="btn btn-primary btn-sm" type="submit">Make change</button></form>
+          <div id="jxAiOut"></div>
+        </div>
+        <div class="jx-code" style="height:520px"><div class="jx-gutter" id="jxSecGut"></div><textarea class="jx-ta" id="jxSecTa" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="JSON for ${esc(jxSecLabel(cfg, key))}">${esc(JSON.stringify(val, null, 2))}</textarea></div>
+        <div id="jxSecErr" class="jx-insp-err" role="alert"></div>
+        <div class="cell-sub" style="margin-top:6px">Draft of ${v ? "live v" + v.v : "a new journey"}. Changes are checked as you type and kept when you switch screens. Applicants see nothing until you submit.</div>
+      </div>
+      <aside class="jx-secside">
+        ${key.startsWith("screen:") || key === "settings" || key === "theme" ? `<div class="jx-secphone" id="jxSecPhone"></div>` : ""}
+        <div class="jx-panel-sec" style="margin-top:12px">Checks for ${key.startsWith("screen:") ? "this screen" : "this section"}</div>
+        <div id="jxSecChecks"></div>
+      </aside>
+    </div>`;
+  const ta = $("jxSecTa");
+  jxHist(j);
+  ta.addEventListener("input", () => { jxSecGutter(j); clearTimeout(JXS.timer); JXS.timer = setTimeout(() => jxSecApply(j, true), 300); });
+  ta.addEventListener("scroll", () => { $("jxSecGut").scrollTop = ta.scrollTop; });
+  ta.addEventListener("keydown", e => {
+    const k = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && (k === "z" || k === "y")) { e.preventDefault(); (k === "y" || e.shiftKey) ? jxRedo(j) : jxUndo(j); return; }
+    if (e.key === "Tab") { e.preventDefault(); const s = ta.selectionStart; ta.setRangeText("  ", s, ta.selectionEnd, "end"); ta.dispatchEvent(new Event("input")); } });
+  jxSecRefresh(j);
+}
+function jxSecCaps(j, cfg, key) {
+  if (key === "settings") return [["warn", "Widen age within limits"], ["warn", "Turn off fallbacks"], ["lock", "OTP and product terms"]];
+  if (key === "theme") return [["ok", "Colour, logo, header style"]];
+  if (key === "shared") return [["ok", "Titles, messages, buttons"], ["lock", "When they show"]];
+  const sid = key.slice(7), m = j.registry.screens[sid] || {};
+  const out = [];
+  if (m.kind !== "ui") out.push(["lock", m.kind === "system" ? "Runs automatically" : "Partner's screens"]);
+  out.push(m.regulatory ? ["lock", "Regulatory text"] : ["ok", "Title, description, button"]);
+  if ((jxSecGet(cfg, key).fields || []).length) out.push(["ok", "Labels"], ["warn", "Field order"]);
+  if (m.sequenceLocked) out.push(["lock", "Position"]);
+  return out;
+}
+// parse the section text; when valid, write it into the full draft
+function jxSecApply(j, push) {
+  const ta = $("jxSecTa"); if (!ta) return;
+  const key = jxSecKey(j); let v;
+  try { v = JSON.parse(ta.value); }
+  catch (e) { const pe = jxParseError(ta.value, e); $("jxSecErr").textContent = `Invalid JSON on line ${pe.line}: ${pe.msg}. Nothing is saved until it's fixed.`; jxSecGutter(j, pe.line); return false; }
+  $("jxSecErr").textContent = "";
+  const base = JXS.an && JXS.an.cfg ? jxClone(JXS.an.cfg) : jxClone(jxLive(j));
+  jxSecSet(base, key, v);
+  const text = JSON.stringify(base, null, 2);
+  JXS.drafts[j.id] = text; if (push) jxPush(j, text);
+  JXS.an = analyze(j, jxLive(j), text); JXS.an.jid = j.id;
+  jxSecRefresh(j, true);
+  return true;
+}
+function jxSecGutter(j, errLine) {
+  const ta = $("jxSecTa"), g = $("jxSecGut"); if (!ta || !g) return;
+  const key = jxSecKey(j), n = ta.value.split("\n").length, sev = {};
+  if (errLine) sev[errLine] = "e";
+  else if (JXS.an && JXS.an.cfg && JSON.stringify(jxSecGet(JXS.an.cfg, key), null, 2) === ta.value)
+    jxSecItems(JXS.an, key).forEach(it => { if (it.sev === "ok") return; const ln = jxSecLine(ta.value, key, it); sev[ln] = sev[ln] === "e" || it.sev === "block" ? "e" : "w"; });
+  let h = ""; for (let i = 1; i <= n; i++) h += `<div class="${sev[i] || ""}">${i}</div>`;
+  g.innerHTML = h + "<div></div><div></div>"; g.scrollTop = ta.scrollTop;
+}
+function jxSecRefresh(j, keepText) {
+  const an = JXS.an, key = jxSecKey(j), ta = $("jxSecTa"); if (!ta || !an.cfg) return;
+  if (!keepText) { const t = JSON.stringify(jxSecGet(an.cfg, key), null, 2); if (ta.value !== t) { const st = ta.scrollTop; ta.value = t; ta.scrollTop = st; } $("jxSecErr").textContent = ""; }
+  jxSecGutter(j);
+  // toolbar summary and Submit state, for the whole journey
+  const text = jxDraftText(j), changed = text !== jxLiveText(j) && !jxEq(an.cfg, jxLive(j));
+  const nB = an.blocks.length, nW = an.warns.length, nO = an.oks.length;
+  $("jxSum").innerHTML = !changed && !nB ? `<span class="cell-sub" style="margin:0">No changes yet. Pick a screen and edit its JSON.</span>`
+    : `<span class="jx-pill r-lock">${nB} not allowed</span><span class="jx-pill r-warn">${nW} need confirmation</span><span class="jx-pill r-ok">${nO} allowed</span>`;
+  const sub = $("jxSubmit"), previewed = true;
+  sub.disabled = !changed || nB > 0 || !previewed;
+  sub.title = !changed ? "Make a change first" : nB ? "Fix the changes that aren't allowed" : !previewed ? "Preview your changes first" : "";
+  jxUndoState(j);
+  // dots in the screen list
+  document.querySelectorAll(".jx-secbtn[data-k]").forEach(b => {
+    const k = b.dataset.k; if (k === "full") return;
+    const its = jxSecItems(an, k), old = b.querySelector(".jx-secdot"); if (old) old.remove();
+    if (its.length) { const s = document.createElement("span"); s.className = "jx-secdot " + (its.some(i => i.sev === "block") ? "e" : its.some(i => i.sev === "warn") ? "w" : "ok"); b.appendChild(s); }
+  });
+  // phone and checks
+  const ph = $("jxSecPhone");
+  if (ph) { const sid = key.startsWith("screen:") ? key.slice(7) : an.cfg.screens[0].id; ph.innerHTML = jxPhone(j, an.cfg, sid, an.marks); }
+  const its = jxSecItems(an, key);
+  $("jxSecChecks").innerHTML = its.length ? its.map(it => `<div class="jx-issue ${it.sev === "block" ? "e" : it.sev === "warn" ? "w" : ""}" data-jx="secjump" data-line="${jxSecLine(ta.value, key, it)}" style="${it.sev === "ok" ? "background:var(--hf-green-bg)" : ""}">
+      <span class="code" style="${it.sev === "ok" ? "background:var(--hf-success-bg);color:var(--hf-text-green)" : ""}" title="Rule ${it.code}">${JX_RULES[it.code]}</span>
+      <div><div>${esc(it.msg)}</div>${it.change ? `<div class="loc mono" style="white-space:normal;word-break:break-word">${esc(String(it.change).slice(0, 90))}</div>` : ""}${it.why ? `<div class="loc">${esc(it.why)}</div>` : ""}<div class="loc">${it.sev === "block" ? "Not allowed" : it.sev === "warn" ? "You'll confirm this on submit" : "Allowed"}</div></div></div>`).join("")
+    : `<div class="cell-sub">No changes here yet.</div>`;
+}
+function jxSecJump(line) {
+  const ta = $("jxSecTa"); if (!ta) return;
+  const lines = ta.value.split("\n"); let s = 0; for (let i = 0; i < line - 1; i++) s += lines[i].length + 1;
+  ta.focus(); ta.setSelectionRange(s, s + (lines[line - 1] || "").length); ta.scrollTop = Math.max(0, (line - 6) * 20);
+}
+
+/* ---------------- EDIT WITH A PROMPT ----------------
+   The user describes a change in plain words; it becomes a proposed edit to the draft, shown as a
+   summary + JSON diff + the usual rule checks, and is applied only when they accept it.
+   Prototype: a small parser that understands common edits. In production the same box sends the
+   section JSON, the field registry and the prompt to Claude and gets back a JSON patch; the patch
+   goes through exactly the same review and rule checks. */
+const JX_ORD = { first: 1, "1st": 1, second: 2, "2nd": 2, third: 3, "3rd": 3, fourth: 4, "4th": 4, fifth: 5, "5th": 5, sixth: 6, "6th": 6 };
+const jxWords = t => String(t || "").toLowerCase().replace(/[^a-z0-9₹ ]+/g, " ").split(/\s+/).filter(w => w && !["the", "a", "an", "about", "on", "of", "to", "faq", "question", "field", "one", "that", "says", "which", "is", "for", "and", "in", "my", "with"].includes(w));
+function jxBest(list, text, keyFn) {
+  const q = jxWords(text); if (!q.length) return -1;
+  let best = -1, score = 0;
+  list.forEach((x, i) => { const w = jxWords(keyFn(x)); const s = q.filter(t => w.some(v => v.startsWith(t) || t.startsWith(v))).length / q.length; if (s > score) { score = s; best = i; } });
+  return score >= 0.34 ? best : -1;
+}
+function jxPickIndex(list, text, keyFn) {
+  const t = text.toLowerCase();
+  if (/\blast\b/.test(t)) return list.length - 1;
+  for (const [w, n] of Object.entries(JX_ORD)) if (new RegExp(`\\b${w}\\b`).test(t)) return n - 1 < list.length ? n - 1 : -1;
+  const m = t.match(/\b(?:faq|benefit|number|no\.?|#)\s*(\d+)\b/); if (m) return +m[1] - 1 < list.length ? +m[1] - 1 : -1;
+  return jxBest(list, text, keyFn);
+}
+const jxClean = s => String(s || "").trim().replace(/^["'“‘]+|["'”’.]+$/g, "").trim();
+// returns { cfg, said } or { error }
+function jxAiPropose(j, cfg0, secKey, prompt) {
+  const cfg = jxClone(cfg0), p = prompt.trim(), t = p.toLowerCase();
+  const sid = secKey.startsWith("screen:") ? secKey.slice(7) : null;
+  const scr = sid ? cfg.screens.find(s => s.id === sid) : null;
+  const landing = cfg.screens.find(s => s.faqs || s.benefits) || cfg.screens[0];
+  const tgt = scr && (scr.faqs || scr.benefits) ? scr : landing;
+  const fields = scr && scr.fields ? scr.fields : [];
+  const fieldIdx = name => jxBest(fields, name, f => f.label + " " + f.id.replace(/_/g, " "));
+  const fieldName = f => `"${f.label}"`;
+  let m;
+  // ---- FAQs
+  if (/\bfaqs?\b|\bquestion\b/.test(t)) {
+    if (!tgt.faqs) return { error: "This screen has no FAQs. Open the landing screen and try again." };
+    if (/\b(remove|delete|drop|take out)\b/.test(t)) {
+      const i = jxPickIndex(tgt.faqs, p.replace(/.*?\b(remove|delete|drop|take out)\b/i, ""), f => f.q + " " + f.a);
+      if (i < 0) return { error: "I couldn't tell which FAQ to remove. Name it by a word in the question, or say “the second FAQ”." };
+      const [x] = tgt.faqs.splice(i, 1); return { cfg, said: `Remove the FAQ “${x.q}”` };
+    }
+    if (/\b(add|include|insert|new)\b/.test(t)) {
+      let body = p.replace(/^.*?\b(?:add|include|insert)\b\s*(?:a|an|one|another|new)?\s*(?:new\s*)?(?:faq|question)s?\b\s*[:\-–—]?\s*/i, "");
+      let pos = null; const pm = body.match(/\s*,?\s*(?:at|to) the (top|start|beginning|end|bottom)\s*$/i); if (pm) { pos = /top|start|beginning/i.test(pm[1]) ? 0 : null; body = body.slice(0, pm.index); }
+      let q, a; const qm = body.match(/^(.*?\?)\s*(?:[-–—:]|answer\s*[:\-–—]?)?\s*(.*)$/i);
+      if (qm) { q = jxClean(qm[1]); a = jxClean(qm[2]); } else { const parts = body.split(/\s+(?:[-–—:]|answer:)\s+/i); q = jxClean(parts[0]); a = jxClean(parts.slice(1).join(" ")); if (q && !q.endsWith("?")) q += "?"; }
+      if (!q || q === "?") return { error: "Tell me the question, and ideally the answer. For example: Add an FAQ: Can I close my FD early? Yes, you can close it anytime from the app." };
+      const item = { q: q[0].toUpperCase() + q.slice(1), a: a ? a[0].toUpperCase() + a.slice(1) : "Answer to be added." };
+      pos === 0 ? tgt.faqs.unshift(item) : tgt.faqs.push(item);
+      return { cfg, said: `Add the FAQ “${item.q}”${a ? "" : " (with a placeholder answer, edit it before submitting)"}${pos === 0 ? " at the top" : ""}` };
+    }
+    if ((m = t.match(/\bmove\b(.*?)\b(?:to the )?(top|first|bottom|last|end)\b/))) {
+      const i = jxPickIndex(tgt.faqs, m[1], f => f.q + " " + f.a); if (i < 0) return { error: "I couldn't tell which FAQ to move." };
+      const [x] = tgt.faqs.splice(i, 1); /top|first/.test(m[2]) ? tgt.faqs.unshift(x) : tgt.faqs.push(x);
+      return { cfg, said: `Move the FAQ “${x.q}” to the ${/top|first/.test(m[2]) ? "top" : "end"}` };
+    }
+    if ((m = p.match(/\b(?:change|update|set|edit)\b(.*?)\banswer\b.*?\bto\b\s*(.+)$/i))) {
+      const i = jxPickIndex(tgt.faqs, m[1], f => f.q + " " + f.a); if (i < 0) return { error: "I couldn't tell which FAQ's answer to change." };
+      tgt.faqs[i].a = jxClean(m[2]); return { cfg, said: `Change the answer to “${tgt.faqs[i].q}”` };
+    }
+  }
+  // ---- Benefits
+  if (/\bbenefits?\b/.test(t)) {
+    if (!tgt.benefits) return { error: "This screen has no benefits list." };
+    if (/\b(remove|delete|drop)\b/.test(t)) { const i = jxPickIndex(tgt.benefits, p.replace(/.*?\b(remove|delete|drop)\b/i, ""), b => b); if (i < 0) return { error: "I couldn't tell which benefit to remove." }; const [x] = tgt.benefits.splice(i, 1); return { cfg, said: `Remove the benefit “${x}”` }; }
+    if (/\b(add|include)\b/.test(t)) { const b = jxClean(p.replace(/^.*?\b(?:add|include)\b\s*(?:a|an|another|new)?\s*benefits?\b\s*[:\-–—]?\s*/i, "")); if (!b) return { error: "Tell me the benefit text, e.g. Add a benefit: Free ATM withdrawals." }; tgt.benefits.push(b[0].toUpperCase() + b.slice(1)); return { cfg, said: `Add the benefit “${b}”` }; }
+  }
+  // ---- Screen copy
+  if ((m = p.match(/\b(?:change|update|set|make|rename)\b\s+(?:the\s+)?(title|heading|headline|subtitle|description|sub ?heading|button|cta)(?:\s+text)?\s+(?:to|as|=)\s+(.+)$/i))) {
+    const key = /title|heading|headline/i.test(m[1]) && !/sub/i.test(m[1]) ? "title" : /button|cta/i.test(m[1]) ? "cta" : "subtitle";
+    const s = scr || landing; s[key] = jxClean(m[2]);
+    return { cfg, said: `Change the ${key === "cta" ? "button text" : key === "title" ? "title" : "description"} on “${cfg0.screens.find(x => x.id === s.id).title}” to “${s[key]}”` };
+  }
+  // ---- Eligibility
+  if ((m = t.match(/\b(max(?:imum)?|upper|min(?:imum)?|lower)\b[^0-9]*\bage\b[^0-9]*(\d{2})|\bage\b[^0-9]*\b(max(?:imum)?|min(?:imum)?)\b[^0-9]*(\d{2})/))) {
+    const which = (m[1] || m[3]), n = +(m[2] || m[4]), k = /max|upper/.test(which) ? "maxAge" : "minAge";
+    const old = cfg.settings.eligibility[k]; cfg.settings.eligibility[k] = n;
+    return { cfg, said: `Change the ${k === "maxAge" ? "maximum" : "minimum"} age from ${old} to ${n}` };
+  }
+  // ---- Fields
+  if (fields.length) {
+    if ((m = p.match(/\bmove\b\s+(.+?)\s+\b(above|before|below|after|under)\b\s+(.+)$/i))) {
+      const a = fieldIdx(m[1]), b = fieldIdx(m[3]); if (a < 0 || b < 0 || a === b) return { error: "I couldn't find those two fields on this screen." };
+      const ref = fields[b], up = /above|before/i.test(m[2]);
+      const [x] = fields.splice(a, 1); const nb = fields.indexOf(ref);
+      fields.splice(up ? nb : nb + 1, 0, x);
+      return { cfg, said: `Move ${fieldName(x)} ${up ? "above" : "below"} ${fieldName(ref)}` };
+    }
+    if ((m = p.match(/\bmove\b\s+(.+?)\s+\bto the\b\s+(top|bottom|end|start)\b/i))) {
+      const a = fieldIdx(m[1]); if (a < 0) return { error: "I couldn't find that field on this screen." };
+      const [x] = fields.splice(a, 1); /top|start/i.test(m[2]) ? fields.unshift(x) : fields.push(x); return { cfg, said: `Move ${fieldName(x)} to the ${/top|start/i.test(m[2]) ? "top" : "bottom"}` };
+    }
+    if ((m = p.match(/\bmake\b\s+(.+?)\s+\b(optional|mandatory|required)\b/i))) {
+      const a = fieldIdx(m[1]); if (a < 0) return { error: "I couldn't find that field on this screen." };
+      fields[a].required = !/optional/i.test(m[2]); return { cfg, said: `Make ${fieldName(fields[a])} ${fields[a].required ? "required" : "optional"}` };
+    }
+    if ((m = p.match(/\b(hide|remove|delete|show|unhide)\b\s+(?:the\s+)?(.+?)(?:\s+field)?$/i)) && !/\bfaq|benefit/i.test(t)) {
+      const a = fieldIdx(m[2]); if (a < 0) return { error: "I couldn't find that field on this screen." };
+      const show = /show|unhide/i.test(m[1]); fields[a].visible = show; return { cfg, said: `${show ? "Show" : "Hide"} ${fieldName(fields[a])}` };
+    }
+    if ((m = p.match(/\b(?:rename|change|update)\b\s+(?:the\s+)?(.+?)\s+(?:label|field)?\s*(?:to|as)\s+(.+)$/i))) {
+      const a = fieldIdx(m[1]); if (a >= 0) { const old = fields[a].label; fields[a].label = jxClean(m[2]); return { cfg, said: `Rename ${'"' + old + '"'} to “${fields[a].label}”` }; }
+    }
+    if ((m = p.match(/\b(?:set|change)\b\s+(?:the\s+)?placeholder\s+(?:of|for)\s+(.+?)\s+to\s+(.+)$/i))) {
+      const a = fieldIdx(m[1]); if (a < 0) return { error: "I couldn't find that field on this screen." };
+      fields[a].placeholder = jxClean(m[2]); return { cfg, said: `Set the placeholder of ${fieldName(fields[a])} to “${fields[a].placeholder}”` };
+    }
+  }
+  return { error: "I couldn't work out that change. Try something like: Remove the FAQ about fees · Add an FAQ: Can I close my FD early? Yes, anytime. · Move Email above Full name · Make Email optional · Change the button to Apply now · Change max age to 70." };
+}
+function jxAiChips(j, cfg, key) {
+  const sid = key.startsWith("screen:") ? key.slice(7) : null, s = sid && cfg.screens.find(x => x.id === sid), out = [];
+  if (s && s.faqs && s.faqs.length) { const f = s.faqs.find(x => /fee|charge/i.test(x.q)) || s.faqs[s.faqs.length - 1]; out.push(`Remove the FAQ about ${jxWords(f.q).slice(-2).join(" ")}`, "Add an FAQ: Can I close my FD early? Yes, you can close it anytime from the app.", "Move the FAQ about safety to the top"); }
+  if (s && s.benefits) out.push("Add a benefit: No joining fee");
+  if (s && s.fields && s.fields.length > 1) { const f = s.fields; out.push(`Move ${f[f.length - 1].label} above ${f[0].label}`); const opt = f.find(x => x.required === false); if (opt) out.push(`Make ${opt.label} required`); out.push(`Rename ${f[0].label} to ${f[0].label.split(" (")[0]}`); }
+  if (s && !s.faqs) out.push("Change the button to Continue");
+  if (key === "settings" || (s && s.faqs)) out.push(`Change max age to ${Math.min(j.registry.bounds.maxAge[1], cfg.settings.eligibility.maxAge + 10)}`);
+  return out.slice(0, 4);
+}
+// line diff (LCS) between two JSON texts, for the review card
+function jxLineDiff(a, b) {
+  const A = a.split("\n"), B = b.split("\n"), n = A.length, m = B.length;
+  if (n * m > 400000) return null;
+  const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let k = m - 1; k >= 0; k--) L[i][k] = A[i] === B[k] ? L[i + 1][k + 1] + 1 : Math.max(L[i + 1][k], L[i][k + 1]);
+  const out = []; let i = 0, k = 0;
+  while (i < n && k < m) { if (A[i] === B[k]) { out.push([" ", A[i]]); i++; k++; } else if (L[i + 1][k] >= L[i][k + 1]) out.push(["-", A[i++]]); else out.push(["+", B[k++]]); }
+  while (i < n) out.push(["-", A[i++]]); while (k < m) out.push(["+", B[k++]]);
+  // keep 2 lines of context around changes
+  const keep = out.map((x, idx) => x[0] !== " " || out.slice(Math.max(0, idx - 2), idx + 3).some(y => y[0] !== " "));
+  const res = []; let gap = false;
+  out.forEach((x, idx) => { if (keep[idx]) { res.push(x); gap = false; } else if (!gap) { res.push(["…", ""]); gap = true; } });
+  return res;
+}
+function jxAiRun(j) {
+  const inp = $("jxAiIn"), prompt = (inp && inp.value || "").trim(); if (!prompt) return;
+  if (jxFlush(j) === false) return toast("Fix the JSON on this screen first.", "bad");
+  const key = jxSecKey(j), cur = JXS.an.cfg, r = jxAiPropose(j, cur, key, prompt);
+  const box = $("jxAiOut");
+  if (r.error) { box.innerHTML = `<div class="jx-ai-card err"><b>Couldn't make that change</b><div class="cell-sub" style="margin:4px 0 0">${esc(r.error)}</div></div>`; return; }
+  const newText = JSON.stringify(r.cfg, null, 2);
+  if (jxEq(r.cfg, cur)) { box.innerHTML = `<div class="jx-ai-card err"><b>Nothing to change</b><div class="cell-sub" style="margin:4px 0 0">${esc(r.said)}: it's already like that in your draft.</div></div>`; return; }
+  const step = analyze(j, cur, newText);              // what this prompt changes, compared with the current draft
+  const whole = analyze(j, jxLive(j), newText);       // rule checks against live, as on submit
+  const relevant = whole.items.filter(it => step.items.some(s => s.code === it.code && s.mark === it.mark && s.msg === it.msg) || (it.sev === "block" && step.items.some(s => s.mark && s.mark === it.mark)));
+  const secOf = cfg => { const v = jxSecGet(cfg, key); return v === undefined ? "" : JSON.stringify(v, null, 2); };
+  let diff = jxLineDiff(secOf(cur), secOf(r.cfg));
+  const otherSection = secOf(cur) === secOf(r.cfg);
+  if (otherSection) { const k2 = r.cfg.settings !== undefined && !jxEq(r.cfg.settings, cur.settings) ? "settings" : key; diff = jxLineDiff(JSON.stringify(jxSecGet(cur, k2), null, 2), JSON.stringify(jxSecGet(r.cfg, k2), null, 2)); }
+  JXS.aiProp = { jid: j.id, text: newText, prompt };
+  const nB = relevant.filter(i => i.sev === "block").length;
+  box.innerHTML = `<div class="jx-ai-card">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><div class="cell-sub" style="margin:0">Proposed change</div><b>${esc(r.said)}.</b>${otherSection ? `<div class="cell-sub" style="margin:2px 0 0">This changes Eligibility and settings, not this screen.</div>` : ""}</div>
+      <div style="display:flex;gap:6px;flex-shrink:0"><button class="btn btn-sm" data-jx="ai-discard">Discard</button><button class="btn btn-primary btn-sm" data-jx="ai-apply" ${nB ? "disabled title='This change isn&#39;t allowed'" : ""}>Apply to draft</button></div></div>
+    ${relevant.length ? `<div style="margin-top:8px">${relevant.map(it => `<div class="jx-issue ${it.sev === "block" ? "e" : it.sev === "warn" ? "w" : ""}" style="cursor:default;margin-bottom:4px;${it.sev === "ok" ? "background:var(--hf-green-bg)" : ""}"><span class="code" style="${it.sev === "ok" ? "background:var(--hf-success-bg);color:var(--hf-text-green)" : ""}">${JX_RULES[it.code]}</span><div><div>${esc(it.msg)}</div>${it.why ? `<div class="loc">${esc(it.why)}</div>` : ""}</div></div>`).join("")}</div>` : ""}
+    ${diff ? `<details class="jx-ai-diff"><summary>View JSON changes</summary><pre>${diff.map(([k, l]) => `<span class="d${k === "+" ? "a" : k === "-" ? "r" : k === "…" ? "g" : ""}">${k === "…" ? "  ⋯" : esc(k + " " + l)}</span>`).join("\n")}</pre></details>` : ""}
+  </div>`;
+}
+function jxAiApply(j) {
+  const P = JXS.aiProp; if (!P || P.jid !== j.id) return;
+  jxSetDraft(j, P.text); JXS.aiProp = null;
+  const box = $("jxAiOut"); if (box) box.innerHTML = ""; const inp = $("jxAiIn"); if (inp) inp.value = "";
+  toast("Applied to your draft. Undo to reverse it.", "ok", { label: "Undo", fn: () => jxUndo(j) });
+}
+
+function jxEditTab(j) { return JXS.sec[j.id] === "full" ? jxConfig(j) : jxSecEditor(j); }
+function jxConfig(j) {
+  const text = jxDraftText(j), v = j.versions[0];
+  $("jxTab").innerHTML = `
+    <div class="jx-toolbar">
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn btn-sm" data-jx="sec" data-k="${esc(JXS.lastSec && JXS.lastSec[j.id] || "screen:" + jxLive(j).screens[0].id)}">← Edit by screen</button><div class="jx-sumrow" id="jxSum"></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="jx-undo"><button class="btn" data-jx="undo" id="jxUndo" title="Undo (Ctrl+Z)" aria-label="Undo">↶ Undo</button><button class="btn" data-jx="redo" id="jxRedo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷ Redo</button></span>
+        <button class="btn" data-jx="reset">Discard all</button>
+        <button class="btn btn-primary" data-jx="submit" id="jxSubmit">${jxOpenCr(j) ? "In review" : "Submit for review"}</button>
       </div>
     </div>
     <div class="jx-edit">
@@ -3197,6 +3684,7 @@ function jxConfig(j) {
     if ((e.ctrlKey || e.metaKey) && (k === "z" || k === "y")) { e.preventDefault(); (k === "y" || e.shiftKey) ? jxRedo(j) : jxUndo(j); return; }
     if (e.key === "Tab") { e.preventDefault(); const s = ta.selectionStart; ta.setRangeText("  ", s, ta.selectionEnd, "end"); ta.dispatchEvent(new Event("input")); } });
   jxRecheck(j);
+  if (jxOpenCr(j)) { ta.readOnly = true; }
 }
 function jxRecheck(j) {
   const ta = $("jxTa"); if (!ta) return;
@@ -3207,10 +3695,11 @@ function jxRecheck(j) {
   const nB = an.blocks.length, nW = an.warns.length, nO = an.oks.length;
   $("jxSum").innerHTML = !changed && !nB ? `<span class="cell-sub" style="margin:0">No changes yet. Edit the JSON on the left.</span>`
     : `<span class="jx-pill r-lock">${nB} not allowed</span><span class="jx-pill r-warn">${nW} need confirmation</span><span class="jx-pill r-ok">${nO} allowed</span>`;
-  const sub = $("jxSubmit"), previewed = JXS.previewed[j.id] === text;
+  const sub = $("jxSubmit"), previewed = true;
   sub.disabled = !changed || nB > 0 || !previewed;
   jxUndoState(j);
-  sub.title = !changed ? "Make a change first" : nB ? "Fix the changes that aren't allowed" : !previewed ? "Preview your changes first" : "";
+  sub.title = !changed ? "Make a change first" : nB ? "Fix the changes that aren't allowed" : "";
+  if (jxOpenCr(j)) sub.disabled = true;
   const tabs = [["problems", `Needs attention <span class="count">${nB + nW}</span>`], ["changes", `All changes <span class="count">${an.items.length}</span>`]];
   $("jxSideTabs").innerHTML = tabs.map(([k, l]) => `<button class="tab ${JXS.side === k ? "active" : ""}" data-jx="side" data-k="${k}">${l}</button>`).join("");
   const issue = it => `<div class="jx-issue ${it.sev === "block" ? "e" : it.sev === "warn" ? "w" : ""}" data-jx="jump" data-line="${it.line}" style="${it.sev === "ok" ? "background:var(--hf-green-bg)" : ""}">
@@ -3248,13 +3737,15 @@ function jxApplyTry(j, i) {
   jxSetDraft(j, JSON.stringify(base, null, 2)); JXS.side = "problems"; jxRecheck(j);
   const first = JXS.an.items[0]; if (first) jxJump(first.line);
 }
-function jxSetDraft(j, text, noPush) { JXS.drafts[j.id] = text; if (!noPush) jxPush(j, text); const ta = $("jxTa"); if (ta) { const st = ta.scrollTop; ta.value = text; ta.scrollTop = st; jxRecheck(j); } }
+function jxSetDraft(j, text, noPush) { JXS.drafts[j.id] = text; if (!noPush) jxPush(j, text);
+  if ($("jxSecTa")) { JXS.an = analyze(j, jxLive(j), text); JXS.an.jid = j.id; if (!JXS.an.cfg) { JXS.sec[j.id] = "full"; return jxConfig(j); } if (jxSecGet(JXS.an.cfg, jxSecKey(j)) === undefined) return jxSecEditor(j); return jxSecRefresh(j); }
+  const ta = $("jxTa"); if (ta) { const st = ta.scrollTop; ta.value = text; ta.scrollTop = st; jxRecheck(j); } }
 /* Undo / redo: every edit (typing pauses, examples, format, discard) is a step */
 JXS.hist = {};
 function jxHist(j) { return JXS.hist[j.id] || (JXS.hist[j.id] = { s: [jxDraftText(j)], i: 0 }); }
 function jxPush(j, text) { const h = jxHist(j); if (h.s[h.i] === text) return; h.s = h.s.slice(0, h.i + 1); h.s.push(text); if (h.s.length > 200) h.s.shift(); h.i = h.s.length - 1; jxUndoState(j); }
-function jxFlush(j) { const ta = $("jxTa"); if (ta) { clearTimeout(JXS.timer); jxPush(j, ta.value); } }
-function jxUndo(j) { jxFlush(j); const h = jxHist(j); if (h.i === 0) return toast("Nothing to undo."); h.i--; jxSetDraft(j, h.s[h.i], true); }
+function jxFlush(j) { const ta = $("jxTa"); if (ta) { clearTimeout(JXS.timer); jxPush(j, ta.value); } else if ($("jxSecTa")) { clearTimeout(JXS.timer); return jxSecApply(j, true); } return true; }
+function jxUndo(j) { if (jxFlush(j) === false) { jxSecRefresh(j); return toast("Unsaved JSON on this screen was discarded."); } const h = jxHist(j); if (h.i === 0) return toast("Nothing to undo."); h.i--; jxSetDraft(j, h.s[h.i], true); }
 function jxRedo(j) { jxFlush(j); const h = jxHist(j); if (h.i >= h.s.length - 1) return toast("Nothing to redo."); h.i++; jxSetDraft(j, h.s[h.i], true); }
 function jxUndoState(j) {
   const u = $("jxUndo"), r = $("jxRedo"); if (!u) return;
@@ -3277,7 +3768,7 @@ function jxVersions(j) {
         <td style="text-align:right;white-space:nowrap">${i < j.versions.length - 1 ? `<button class="btn btn-sm" data-jx="vdiff" data-v="${v.v}">What changed</button>` : ""} ${i > 0 ? `<button class="btn btn-sm" data-jx="restore" data-v="${v.v}">Restore</button>` : ""}</td>
       </tr>`).join("")}</tbody>
     </table></div>
-    <div class="note">Only the live version and the one before it are kept. When a new version is published, the live one becomes the previous version and the older previous version is deleted with its change log. Restoring publishes the previous version again as a new one.</div>`;
+    <div class="note">Only the live version and the one before it are kept. When a new version is published, the live one becomes the previous version and the older previous version is deleted with its change log. </div>`;
 }
 function jxModal(html, wide) {
   $("modalRoot").innerHTML = `<div class="modal-backdrop" id="jxBack"><div class="modal" role="dialog" aria-modal="true" style="width:min(${wide || 640}px,100%)">${html}</div></div>`;
@@ -3296,9 +3787,9 @@ function jxRestore(j, vn) {
     <div class="jx-modal-body">
       <div style="margin-bottom:10px">Compared with live v${live.v}, this will:</div>
       ${an.items.map(it => `<div class="jx-change"><span class="k ${it.sev === "warn" ? "r-warn" : it.sev === "block" ? "r-lock" : "r-ok"}" title="Rule ${it.code}">${JX_RULES[it.code]}</span><span>${esc(it.msg)}</span></div>`).join("")}
-      ${an.blocks.length ? `<div class="note warn">This version breaks today's rules (for example, the issuer has changed a limit), so it can't be restored as it is. Open it in the editor and fix it first.</div>` : `<div class="note">New applications start on v${live.v + 1}. Applications in progress on v${live.v} finish on it.</div>`}
+      ${an.blocks.length ? `<div class="note warn">This version breaks today's rules (for example, the issuer has changed a limit), so it can't be restored as it is. Open it in the editor and fix it first.</div>` : `<div class="note">This creates a change request. Once a Hyperface checker approves it, new applications start on v${live.v + 1}; applications in progress on v${live.v} finish on it.</div>`}
     </div>
-    <div class="modal-foot"><button class="btn" data-jx="close-modal" style="margin-left:auto">Cancel</button><button class="btn btn-primary" data-jx="do-restore" data-v="${vn}" ${an.blocks.length ? "disabled" : ""}>Restore as v${live.v + 1}</button></div>`);
+    <div class="modal-foot"><button class="btn" data-jx="close-modal" style="margin-left:auto">Cancel</button><button class="btn btn-primary" data-jx="mc-restore" data-v="${vn}" ${an.blocks.length || jxOpenCr(j) ? "disabled" : ""}>Submit restore for review</button></div>`);
 }
 function jxPublish(j, cfg, note) {
   const nv = (j.versions[0]?.v || 0) + 1;
@@ -3309,7 +3800,7 @@ function jxPublish(j, cfg, note) {
 }
 
 /* ---------------- PREVIEW ---------------- */
-function jxIp(path, label, html) { const pj = JSON.stringify(path); const sel = JXS.pv && JXS.pv.insp && JXS.pv.sel && JSON.stringify(JXS.pv.sel) === pj; return `<div class="ip ${sel ? "ip-sel" : ""}" data-ip='${esc(pj)}' data-ipl="${esc(label)}">${html}</div>`; }
+function jxIp(path, label, html) { const pj = JSON.stringify(path); const cur = JXS.pv ? (JXS.pv.insp && JXS.pv.sel) : (JXS.edInsp && JXS.edSel); const sel = cur && JSON.stringify(cur) === pj; return `<div class="ip ${sel ? "ip-sel" : ""}" data-ip='${esc(pj)}' data-ipl="${esc(label)}">${html}</div>`; }
 const jxTokens = t => String(t || "").replace(/\{attemptsLeft\}/g, "2").replace(/\{shortfall\}/g, "₹2,000");
 function jxPhoneState(j, cfg, sid, marks, stateId) {
   const s = sid === "__common" ? null : cfg.screens.find(x => x.id === sid), i = s ? cfg.screens.indexOf(s) : -1;
@@ -3320,6 +3811,7 @@ function jxPhoneState(j, cfg, sid, marks, stateId) {
   const msid = common ? "__common" : sid, mkey = `${msid}:state:${st.id}`, mst = marks && marks[msid] && marks[msid][mkey];
   const wrapChg = html => mst ? `<div class="chg" style="${mst === "block" ? "outline-color:var(--hf-red)" : ""}"><span class="chg-tag" style="${mst === "block" ? "background:var(--hf-red)" : ""}">${mst === "block" ? "NOT ALLOWED" : "CHANGED"}</span>${html}</div>` : html;
   const path = common ? ["commonStates", k] : ["screens", i, "states", k], label = `${JX_STATE_NAME[st.type] || "State"} · ${st.id}`;
+  if (jxIsApb(j)) return jxPhoneStateApb(j, cfg, s, i, st, jxIp(path, label, wrapChg(jxApbStateCard(st))));
   const card = st.type === "loader"
     ? `<div class="ph-state"><div class="ph-spin" style="border-top-color:${color}"></div><h3 class="ph-title" style="text-align:center;font-size:17px">${esc(st.title)}</h3><p class="ph-sub" style="text-align:center">${esc(jxTokens(st.message))}</p></div>`
     : st.type === "error"
@@ -3336,8 +3828,89 @@ function jxPhoneState(j, cfg, sid, marks, stateId) {
     <div class="ph-body" style="display:flex;align-items:center;justify-content:center">${body}</div>
   </div></div>`;
 }
+/* ---------------- APB phone design (from the APB credit card Figma) ----------------
+   Lavender background, back button + centred title, 4-step progress (Profile & KYC → Choose Card →
+   Book FD → Card Issuance), white rounded cards, black uppercase CTA with the T&C checkbox above it,
+   error and warning bottom sheets with a round icon. */
+const jxIsApb = j => jxP(j).clientShort === "APB";
+function jxApbStep(j, sid) {
+  const m = j.registry.screens[sid] || {};
+  if (sid === "card_variant") return 2;
+  if (["Your FD", "Pay", "Product", "Fund"].includes(m.stage)) return 3;
+  if (["Agreement", "Card", "Issue"].includes(m.stage)) return 4;
+  return 1;
+}
+const JX_APB_STEPS = ["Profile\n& KYC", "Choose\nCard", "Book FD", "Card\nIssuance"];
+function jxApbChrome(title, step, accent) {
+  return `<div class="apb-status"><b>9:41</b><span>▂▄▆ ◠ ▭</span></div>
+    <div class="apb-head"><span class="apb-back">←</span><div class="apb-title">${title}</div><span style="width:30px"></span></div>
+    ${step ? `<div class="apb-steps">${JX_APB_STEPS.map((l, k) => `<div class="apb-st ${k + 1 < step ? "done" : k + 1 === step ? "on" : ""}"><i style="${k + 1 === step ? `background:${accent};border-color:${accent}` : ""}">${k + 1 < step ? "✓" : k + 1}</i><span>${l.replace("\n", "<br>")}</span></div>`).join(`<em class="${""}"></em>`)}</div>` : ""}`;
+}
+const jxApbCard = () => `<div class="apb-cards"><div class="apb-card back"></div><div class="apb-card"><div class="apb-logo">airtel<br><small>Payments Bank</small></div><div class="apb-ssfb">● SURYODAY</div><div class="apb-chip"></div><div class="apb-nfc">)))</div><div class="apb-name">CARD HOLDER NAME</div></div></div>`;
+function jxPhoneApb(j, cfg, sid, marks) {
+  const R = j.registry, s = cfg.screens.find(x => x.id === sid), m = R.screens[sid], i = cfg.screens.indexOf(s);
+  const mk = (key, html) => { const st = marks && marks[sid] && (marks[sid][`${sid}:${key}`]); return st ? `<div class="chg" style="${st === "block" ? "outline-color:var(--hf-red)" : ""}"><span class="chg-tag" style="${st === "block" ? "background:var(--hf-red)" : ""}">${st === "block" ? "NOT ALLOWED" : "CHANGED"}</span>${html}</div>` : html; };
+  const accent = (cfg.theme && /^#[0-9a-f]{6}$/i.test(cfg.theme.primaryColor) ? cfg.theme.primaryColor : "#1a6ce8");
+  const ip = jxIp, el = cfg.settings.eligibility;
+  const success = sid === "fd_booked" || sid === "card_issue";
+  const fieldHtml = (f, k) => {
+    if (f.visible === false) return "";
+    const r = R.fields[f.id] || {}, pre = r.source && JX_SAMPLE[f.id], lock = r.prefill === "locked";
+    const input = f.type === "upload" ? `<div class="apb-in dashed">⇪ Tap to upload</div>`
+      : f.type === "selfie" ? `<div class="apb-in dashed">◉ Open camera</div>`
+      : f.type === "otp" || f.id.endsWith("otp") ? `<div class="apb-otp">${"<i></i>".repeat(6)}</div>`
+      : f.options ? `<div class="apb-in"><span>${esc((f.options.find(o => o.value === f.default) || {}).label || "Select")}</span><span>⌄</span></div>`
+      : `<div class="apb-in ${pre ? "pre" : ""}"><span>${esc(pre || f.placeholder || "")}</span>${lock ? JX_LOCK : ""}</div>`;
+    return ip(["screens", i, "fields", k], `Field · ${f.id}`, mk(f.id, `<div class="apb-field"><label>${esc(f.label)}${f.required === false ? " (optional)" : ""}</label>${input}${r.source ? `<small>${lock ? `Fetched from ${jxSourceLabel(r.source)}` : `Prefilled from ${jxSourceLabel(r.source)}, editable`}</small>` : f.helpText ? `<small>${esc(f.helpText)}</small>` : ""}</div>`));
+  };
+  const showCard = ["landing", "card_variant", "card_summary", "fd_summary", "card_details"].includes(sid);
+  const fields = (s.fields || []).filter(f => f.visible !== false);
+  const consent = s.consents && s.consents[0];
+  if (success) return `<div class="phone"><div class="phone-in apb apb-success">
+      <div class="apb-status"><b>9:41</b><span>▂▄▆ ◠ ▭</span></div>
+      <div class="ph-body" style="text-align:center">
+        <div class="apb-ok">✓</div>
+        ${ip(["screens", i, "title"], "Title", mk("title", `<h3 class="apb-h1">${esc(s.title || "")}</h3>`))}
+        ${s.subtitle ? ip(["screens", i, "subtitle"], "Description", mk("subtitle", `<p class="apb-sub">${esc(s.subtitle)}</p>`)) : ""}
+        ${jxApbCard()}
+        ${m.kind === "system" ? `<div class="apb-note">Runs automatically: ${esc(m.apis.join(", "))}</div>` : ""}
+      </div>
+      <div class="apb-foot">${ip(["screens", i, "cta"], "Button", mk("cta", `<div class="apb-cta">${esc(s.cta || "")}</div>`))}</div>
+    </div></div>`;
+  return `<div class="phone"><div class="phone-in apb">
+    ${jxApbChrome(ip(["screens", i, "title"], "Title", mk("title", esc(s.title || ""))), jxApbStep(j, sid), accent)}
+    <div class="ph-body">
+      ${s.subtitle ? ip(["screens", i, "subtitle"], "Description", mk("subtitle", `<p class="apb-sub">${esc(s.subtitle)}</p>`)) : ""}
+      ${showCard ? jxApbCard() : ""}
+      ${sid === "landing" ? ip(["settings", "eligibility"], "Eligibility", mk("eligibility", `<div class="apb-pill">Eligibility: age ${el.minAge}–${el.maxAge} · Indian resident</div>`)) : ""}
+      ${m.kind === "thirdparty" ? `<div class="apb-box"><div class="apb-lbl">${esc(m.vendor)}</div><div class="apb-note" style="margin:0">The customer continues on the partner's screens here. They can't be changed from this dashboard.</div></div>${m.fallback ? ip(["settings", "fallbacks"], "Fallbacks", `<div class="apb-note">If it fails: ${esc(m.fallback.label)}${cfg.settings.fallbacks[m.fallback.key] ? "" : " (off)"}</div>`) : ""}` : ""}
+      ${m.kind === "system" ? `<div class="apb-box"><div class="apb-lbl">Automatic step</div><div class="apb-note" style="margin:0">${esc(m.apis.join(", "))}</div></div>` : ""}
+      ${fields.length ? `<div class="apb-box"><div class="apb-lbl">${sid === "landing" ? "Fill details" : "Fill details"}</div>${(s.fields || []).map(fieldHtml).join("")}</div>` : ""}
+      ${s.benefits ? ip(["screens", i, "benefits"], "Benefits", mk("benefits", `<div class="apb-box"><div class="apb-lbl">APB credit card benefits</div><div class="apb-ben">${s.benefits.map(b => `<div>${esc(b)}</div>`).join("")}</div></div>`)) : ""}
+      ${s.faqs ? mk("faqs", `<div class="apb-box apb-faqbox"><div class="apb-faqhead"><span class="apb-q">?</span><div><b>FAQs</b><small>frequently asked questions</small></div><span class="apb-chev">›</span></div>${s.faqs.map((f, k) => ip(["screens", i, "faqs", k], `FAQ ${k + 1}`, mk("faq" + k, `<div class="apb-faq"><b>${esc(f.q)}</b><small>${esc(f.a)}</small></div>`))).join("")}</div>`) : (fields.length || sid === "card_summary" ? `<div class="apb-box apb-faqbox"><div class="apb-faqhead"><span class="apb-q red">?</span><div><b>FAQ's</b><small>Find quick answers here.</small></div><span class="apb-chev">›</span></div></div>` : "")}
+      ${sid === "landing" || sid === "card_summary" ? `<div class="apb-powered">powered by <b style="color:#e40000">airtel</b> <b style="color:#f68b1f">SURYODAY</b></div>` : ""}
+    </div>
+    <div class="apb-foot">
+      ${consent ? ip(["screens", i, "consents"], "Consent text", mk("consents", `<div class="apb-tnc"><span class="apb-chk">✓</span><span>${esc(consent.text)}</span></div>`)) : ""}
+      ${ip(["screens", i, "cta"], "Button", mk("cta", `<div class="apb-cta">${esc(s.cta || "")}</div>`))}
+    </div>
+  </div></div>`;
+}
+function jxPhoneStateApb(j, cfg, s, i, st, body) {
+  // body is the state card wrapped for Inspect / change marks; layout comes from the type
+  const base = s ? jxPhoneApb(j, cfg, s.id, null) : `<div class="phone"><div class="phone-in apb">${jxApbChrome("Credit card", 0, "#1a6ce8")}<div class="ph-body"></div></div></div>`;
+  if (st.type === "warning") { const at = base.lastIndexOf("</div></div>"); return base.slice(0, at) + `<div class="ph-dim"></div><div class="ph-sheet-wrap">${body}</div>` + base.slice(at); }
+  return `<div class="phone"><div class="phone-in apb apb-full"><div class="apb-status"><b>9:41</b><span>▂▄▆ ◠ ▭</span></div><div class="ph-body" style="display:flex;align-items:center;justify-content:center">${body}</div></div></div>`;
+}
+function jxApbStateCard(st, cta) {
+  if (st.type === "loader") return `<div class="apb-state"><div class="ph-spin" style="border-top-color:#1a6ce8"></div><h3>${esc(st.title)}</h3><p>${esc(jxTokens(st.message))}</p></div>`;
+  if (st.type === "error") return `<div class="apb-state"><div class="apb-ico err">✕</div><h3>${esc(st.title)}</h3><p>${esc(jxTokens(st.message))}</p>${st.cta ? `<div class="apb-cta" style="margin-top:22px;width:100%">${esc(st.cta)}</div>` : ""}</div>`;
+  return `<div class="apb-sheet"><div class="ph-grab"></div><span class="apb-x">✕</span><div class="apb-ico warn">!</div><h3>${esc(st.title)}</h3><p>${esc(jxTokens(st.message))}</p>${st.cta ? `<div class="apb-btns"><div class="apb-cta ghost">Cancel</div><div class="apb-cta">${esc(st.cta)}</div></div>` : ""}</div>`;
+}
+
 function jxPhone(j, cfg, sid, marks, stateId) {
   if (sid === "__common" || stateId) return jxPhoneState(j, cfg, sid, marks, stateId);
+  if (jxIsApb(j)) return jxPhoneApb(j, cfg, sid, marks);
   const R = j.registry, s = cfg.screens.find(x => x.id === sid), m = R.screens[sid], i = cfg.screens.indexOf(s);
   const mk = (key, html) => { const st = marks && marks[sid] && (marks[sid][`${sid}:${key}`]); return st ? `<div class="chg" style="${st === "block" ? "outline-color:var(--hf-red)" : ""}"><span class="chg-tag" style="${st === "block" ? "background:var(--hf-red)" : ""}">${st === "block" ? "NOT ALLOWED" : "CHANGED"}</span>${html}</div>` : html; };
   const color = (cfg.theme && /^#[0-9a-f]{6}$/i.test(cfg.theme.primaryColor) ? cfg.theme.primaryColor : "#0a66ef");
@@ -3559,10 +4132,20 @@ document.addEventListener("click", e => {
   const a = b.dataset.jx;
   if (a === "close-drawer") jxCloseDrawer();
   else if (a === "close-modal") closeExport();
-  else if (a === "edit-screen") { jxCloseDrawer(); navigate(jxHref(j.id, "config")); const ta = $("jxTa"); if (ta) jxJump(jxLocate(ta.value, ['"screens"', `"id": "${b.dataset.sid}"`])); }
+  else if (a === "edit-screen") { jxCloseDrawer(); if ($("jxSecTa") && jxFlush(j) === false) return toast("Fix the JSON on this screen first.", "bad"); JXS.sec[j.id] = "screen:" + b.dataset.sid; JXS.edState[j.id] = ""; JXS.edSel = null; const r = parseHash(); if (r.name === "journey" && r.tab === "config") jxEditTab(j); else navigate(jxHref(j.id, "config")); window.scrollTo(0, 0); }
   else if (a === "preview-live") { jxCloseDrawer(); jxPreview(j, "live", b.dataset.sid, b.dataset.state); }
-  else if (a === "preview") jxPreview(j, "draft");
-  else if (a === "submit") jxSubmit(j);
+  else if (a === "preview") { if (jxFlush(j) === false) return toast("Fix the JSON on this screen first.", "bad"); jxPreview(j, "draft"); }
+  else if (a === "submit") { if (jxFlush(j) === false) return toast("Fix the JSON on this screen first.", "bad"); jxSubmit(j); }
+  else if (a === "sec") {
+    if (jxFlush(j) === false) return toast("Fix the JSON on this screen first.", "bad");
+    if (b.dataset.k === "full") { JXS.lastSec = JXS.lastSec || {}; JXS.lastSec[j.id] = jxSecKey(j); }
+    JXS.sec[j.id] = b.dataset.k; JXS.edState[j.id] = ""; JXS.edSel = null; jxEditTab(j);
+    if (b.dataset.k !== "full") { const ta = $("jxSecTa"); if (ta) ta.focus({ preventScroll: true }); }
+  }
+  else if (a === "secjump") jxSecJump(+b.dataset.line);
+  else if (a === "ai-chip") { $("jxAiIn").value = b.dataset.p; jxAiRun(j); }
+  else if (a === "ai-apply") jxAiApply(j);
+  else if (a === "ai-discard") { JXS.aiProp = null; $("jxAiOut").innerHTML = ""; }
   else if (a === "reset") { jxFlush(j); if (!jxDirty(j)) return toast("No changes to discard."); jxSetDraft(j, jxLiveText(j)); delete JXS.drafts[j.id]; toast("All changes discarded.", "info", { label: "Undo", fn: () => jxUndo(j) }); }
   else if (a === "undo") jxUndo(j);
   else if (a === "redo") jxRedo(j);
@@ -3588,7 +4171,14 @@ document.addEventListener("click", e => {
   else if (a === "insp-apply") jxInspApply(j);
   else if (a === "insp-undo") { jxUndo(j); const P = JXS.pv; P.an = analyze(j, jxLive(j), jxDraftText(j)); if (!P.an.cfg || jxGetAt(P.an.cfg, P.sel) === undefined) P.sel = null; P.selText = null; P.selErr = null; jxRenderPreview(); }
   else if (a === "insp-move") { const P = JXS.pv, d = +b.dataset.d, cfg2 = jxClone(P.an.cfg), arr = cfg2.screens[P.sel[1]].fields, k = P.sel[3]; const [x] = arr.splice(k, 1); arr.splice(k + d, 0, x); P.sel = [...P.sel.slice(0, 3), k + d]; jxInspCommit(j, cfg2); }
-  else if (a === "insp-open") { const P = JXS.pv, cfg = P.an.cfg, p = P.sel, s = p[0] === "screens" ? cfg.screens[p[1]] : null; const needles = p[0] === "commonStates" ? ['"commonStates"', `"id": "${cfg.commonStates[p[1]].id}"`] : p[2] === "states" ? ['"screens"', `"id": "${s.id}"`, '"states"', `"id": "${s.states[p[3]].id}"`] : p[0] === "settings" ? ['"settings"', `"${p[1]}"`] : p[2] === "fields" ? ['"screens"', `"id": "${s.id}"`, `"id": "${s.fields[p[3]].id}"`] : ['"screens"', `"id": "${s.id}"`, `"${p[2]}"`]; jxClosePreview(); navigate(jxHref(j.id, "config")); const ta = $("jxTa"); if (ta) jxJump(jxLocate(ta.value, needles)); }
+  else if (a === "insp-open") {
+    const P = JXS.pv, cfg = P.an.cfg, p = P.sel, sc = p[0] === "screens" ? cfg.screens[p[1]] : null;
+    const key = p[0] === "commonStates" ? "shared" : p[0] === "settings" ? "settings" : "screen:" + sc.id;
+    const needles = p[0] === "commonStates" ? [`"id": "${cfg.commonStates[p[1]].id}"`] : p[0] === "settings" ? [`"${p[1]}"`] : p[2] === "fields" ? ['"fields"', `"id": "${sc.fields[p[3]].id}"`] : p[2] === "states" ? ['"states"', `"id": "${sc.states[p[3]].id}"`] : [`"${p[2]}"`];
+    jxClosePreview(); JXS.sec[j.id] = key;
+    const r = parseHash(); if (r.name === "journey" && r.tab === "config") jxEditTab(j); else navigate(jxHref(j.id, "config"));
+    const ta = $("jxSecTa"); if (ta) jxSecJump(jxLocate(ta.value, needles));
+  }
   else if (a === "pv-submit") { jxClosePreview(); jxSubmit(j); }
   else if (a === "publish") {
     const btn = $("jxPublish"), note = $("jxNote").value.trim(); btn.disabled = true; btn.textContent = "Checking rules on the server…";
@@ -3601,12 +4191,677 @@ document.addEventListener("click", e => {
     }, 900);
   }
 });
+document.addEventListener("submit", e => {
+  if (!e.target.matches || !e.target.matches('[data-jxform="ai"]')) return;
+  e.preventDefault(); const r = parseHash(), j = r.name === "journey" ? jxJ(r.id) : null; if (j) jxAiRun(j);
+});
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
   if (JXS.pv) { jxClosePreview(); e.stopImmediatePropagation(); return; }
   if ($("jxDrawer") && $("jxDrawer").classList.contains("open")) { jxCloseDrawer(); e.stopImmediatePropagation(); }
 }, true);
 document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.dataset && e.target.dataset.node) { e.preventDefault(); e.target.click(); } });
+
+/* =====================================================================
+   JOURNEY PAGE v2: editor first, Inspect beside the JSON, Simulate journey,
+   maker–checker review.
+   Later declarations of renderJourney / jxSecEditor / jxSecRefresh / jxSubmit /
+   jxVersions replace the earlier ones.
+   ===================================================================== */
+
+/* ---------------- ROLES ----------------
+   Maker: changes the draft and submits it for review. Client users are always makers.
+   Checker: approves or rejects a change request. Only Hyperface users can check.
+   A Hyperface user can be maker or checker, but never both on the same change request. */
+const JX_CLIENT_USER = { APB: ["Priya Nair", "priya.nair@airtel.com"], FKW: ["Karan Shah", "karan.shah@flipkart.com"] };
+JXS.userId = "client";
+function jxUser(j) {
+  const p = j ? jxP(j) : JX_PROGRAMS[0];
+  if (JXS.userId === "hf1") return { id: "hf1", name: "Rahul Mehta", email: "rahul.mehta@hyperface.co", org: "hf", orgName: "Hyperface" };
+  if (JXS.userId === "hf2") return { id: "hf2", name: "Ananya Rao", email: "ananya.rao@hyperface.co", org: "hf", orgName: "Hyperface" };
+  const [name, email] = JX_CLIENT_USER[p.clientShort] || ["Client user", "user@client.com"];
+  return { id: "client:" + p.clientShort, name, email, org: "client", orgName: p.client };
+}
+const jxWho = u => u ? `${esc(u.name)} <span class="cell-sub" style="display:inline">· ${u.org === "hf" ? "Hyperface" : esc(u.orgName) + " (client)"}</span>` : "—";
+const jxOpenCr = j => (j.crs || []).find(c => c.status === "in_review");
+const jxCanReview = (j, cr, u) => cr && cr.status === "in_review" && u.org === "hf" && u.id !== cr.maker.id;
+function jxReviewBlock(j, cr, u) {
+  if (!cr || cr.status !== "in_review") return "This change request is closed.";
+  if (u.org !== "hf") return "Only Hyperface users can approve or reject changes.";
+  if (u.id === cr.maker.id) return "You submitted this change, so another Hyperface user has to review it.";
+  return "";
+}
+const JX_CR_BADGE = { in_review: ["b-purple", "In review"], approved: ["b-green", "Approved"], rejected: ["b-red", "Rejected"], withdrawn: ["b-grey", "Withdrawn"] };
+const jxCrBadge = c => `<span class="badge ${JX_CR_BADGE[c.status][0]}"><span class="dot"></span>${JX_CR_BADGE[c.status][1]}</span>`;
+let JX_CR_SEQ = 1040;
+
+// seed: published versions came through approved change requests; one open request on APB Assisted
+(function seedCrs() {
+  const hf = { id: "hf1", name: "Rahul Mehta", email: "rahul.mehta@hyperface.co", org: "hf", orgName: "Hyperface" };
+  JX_JOURNEYS.forEach(j => {
+    JXS.userId = "client"; const maker = jxUser(j); JXS.userId = "client";
+    j.crs = j.versions.slice().reverse().map(v => {
+      v.checker = hf.name;
+      return { id: "CR-" + (++JX_CR_SEQ), v: v.v, status: "approved", maker, checker: hf, at: v.at - 3 * 3600e3, decidedAt: v.at, note: v.note, comment: "", config: v.config };
+    }).reverse();
+    if (j.id === "jny_apb_ssfb_self" && j.versions.length) {
+      j.crs.splice(1, 0, { id: "CR-" + (++JX_CR_SEQ), v: null, status: "rejected", maker, checker: { id: "hf2", name: "Ananya Rao", email: "ananya.rao@hyperface.co", org: "hf", orgName: "Hyperface" },
+        at: j.versions[0].at - 5 * 86400e3, decidedAt: j.versions[0].at - 4 * 86400e3, note: "Hide the email field on personal details", comment: "Suryoday needs email for the welcome kit and statements. Keep it visible; you can make the help text clearer instead.", config: null });
+    }
+  });
+  const a = jxJ("jny_apb_ssfb_assisted");
+  if (a && a.versions.length) {
+    const cfg = jxClone(jxLive(a)), s0 = cfg.screens[0];
+    s0.title = "Get your FD-backed credit card in minutes";
+    if (Array.isArray(s0.benefits)) s0.benefits.push("No joining or annual fee");
+    if (Array.isArray(s0.faqs)) s0.faqs.splice(s0.faqs.length - 1, 1);
+    const text = JSON.stringify(cfg, null, 2);
+    JXS.drafts[a.id] = text;
+    JXS.userId = "client";
+    a.crs.unshift({ id: "CR-" + (++JX_CR_SEQ), v: a.versions[0].v + 1, status: "in_review", maker: jxUser(a), checker: null, at: Date.now() - 2 * 3600e3, note: "New landing headline for the Diwali campaign, add the no-fee benefit and drop the last FAQ (it repeats the second one).", comment: "", config: cfg, acks: [] });
+  }
+  JXS.userId = "client";
+})();
+
+/* ---------------- PAGE ---------------- */
+function jxMcUserPicker(j) {
+  const p = jxP(j), [cn] = JX_CLIENT_USER[p.clientShort] || ["Client user"];
+  const opts = [["client", `${cn} · ${p.clientShort} (client): maker`], ["hf1", "Rahul Mehta · Hyperface: maker or checker"], ["hf2", "Ananya Rao · Hyperface: maker or checker"]];
+  return `<label class="jx-as" title="Prototype only: switch user to try maker and checker"><span>Acting as</span><select data-jxsel="user" aria-label="Acting as">${opts.map(([v, l]) => `<option value="${v}" ${JXS.userId === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>`;
+}
+function jxMcBanner(j) {
+  const cr = jxOpenCr(j), u = jxUser(j);
+  if (cr) {
+    const can = jxCanReview(j, cr, u), mine = u.id === cr.maker.id;
+    return `<div class="jx-rbanner review"><div><b>${cr.id} is waiting for Hyperface review</b><span>${esc(cr.maker.name)} (${cr.maker.org === "hf" ? "Hyperface" : esc(cr.maker.orgName)}) submitted ${ago(cr.at)}. Editing is locked until it's approved or rejected.</span></div>
+      <div class="jx-rbanner-act">${mine ? `<button class="btn btn-sm" data-jx="mc-withdraw">Withdraw</button>` : ""}<button class="btn btn-sm ${can ? "btn-primary" : ""}" data-jx="mc-review" data-cr="${cr.id}">${can ? "Review changes" : "View request"}</button></div></div>`;
+  }
+  const last = (j.crs || [])[0];
+  if (last && last.status === "rejected" && !JXS.dismissed?.[last.id]) {
+    return `<div class="jx-rbanner rejected"><div><b>${esc(last.checker.name)} rejected ${last.id}</b><span>“${esc(last.comment)}” ${jxDirty(j) ? "Your changes are still in the draft. Fix them and submit again." : ""}</span></div>
+      <div class="jx-rbanner-act"><button class="btn btn-sm" data-jx="mc-review" data-cr="${last.id}">View</button><button class="btn btn-sm" data-jx="mc-dismiss" data-cr="${last.id}" aria-label="Dismiss">✕</button></div></div>`;
+  }
+  return "";
+}
+function renderJourney(id, tab) {
+  const j = jxJ(id);
+  if (!j) { $("journeysView").innerHTML = `<div class="card empty">Journey not found. <a href="#/journeys" style="color:var(--hf-btn-blue)">Back to journeys</a></div>`; return; }
+  tab = ["workflow", "config", "versions"].includes(tab) ? tab : "config";
+  const p = jxP(j), v = j.versions[0], cr = jxOpenCr(j), dirty = jxDirty(j);
+  $("journeysView").innerHTML = `
+    <div class="jx-h">
+      <div style="min-width:0">
+        <div class="jx-h-title"><h1>${esc(j.name)}</h1>${jxStatusBadge(j)}${v ? `<span class="badge b-blue">v${v.v} live</span>` : ""}${cr ? jxCrBadge(cr) : ""}</div>
+        <div class="jx-h-meta"><span>${esc(p.clientShort)} × ${esc(p.issuerName)}</span><span>${esc(p.programName)}</span><span><span class="mono">${j.id}</span>${jxCopyBtn(j.id)}</span><button class="btn-link" data-jx="mc-details">All details</button></div>
+      </div>
+      <div class="jx-h-act">${jxMcUserPicker(j)}<button class="btn" data-jx="mc-sim">▶ Simulate journey</button></div>
+    </div>
+    ${jxMcBanner(j)}
+    <div class="card">
+      <div class="tabs">
+        ${[["config", "Editor" + (dirty && !cr ? " •" : "")], ["workflow", "Journey flow"], ["versions", `History <span class="count">${(j.crs || []).length}</span>`]].map(([k, l]) => `<a class="tab ${k === tab ? "active" : ""}" href="${jxHref(j.id, k)}">${l}</a>`).join("")}
+      </div>
+      <div id="jxTab" style="padding:14px 18px 18px"></div>
+    </div>`;
+  $("crumbs").innerHTML = `Product Setup / <a href="#/journeys">Onboarding Journeys</a> / <b>${esc(jxTitle(j))}</b>`;
+  ({ workflow: jxWorkflow, config: jxEditTab, versions: jxVersions })[tab](j);
+}
+function jxMcDetails(j) {
+  const p = jxP(j);
+  jxModal(`<div class="modal-head"><div><h2>Journey details</h2><div class="cell-sub">${esc(jxTitle(j))}</div></div><button class="btn btn-sm" data-jx="close-modal">✕</button></div>
+    <div class="jx-details" style="margin:0">${[
+      ["Journey name", esc(j.name)], ["Journey ID", `<span class="mono">${j.id}</span>${jxCopyBtn(j.id)}`],
+      ["Workflow ID", `<span class="mono">${j.workflowId}</span>${jxCopyBtn(j.workflowId, "Workflow ID")}`],
+      ["Program", `${esc(p.programName)}<div class="cell-sub mono">${p.id}</div>`], ["Client", `${esc(p.client)}<div class="cell-sub mono">${p.clientId}</div>`],
+      ["Issuer", `${esc(p.issuerName)}<div class="cell-sub mono">${p.issuerId}</div>`], ["Journey type", esc(j.journeyType)], ["Product type", esc(j.productType)],
+      ["Channel", esc(j.channel)], ["Lead uniqueness identifier", `${esc(j.leadKey)}<div class="cell-sub mono">${jxLeadField(j.leadKey)}</div>`],
+      ["Created on", `${showDate(j.createdAt)}<div class="cell-sub">${esc(jxShortUser(j.createdBy))}</div>`],
+    ].map(([k, v]) => `<div><small>${k}</small><span>${v}</span></div>`).join("")}</div>
+    <div class="modal-foot"><button class="btn" data-jx="close-modal" style="margin-left:auto">Close</button><button class="btn btn-primary" data-jxg="edit-details" data-id="${j.id}">✎ Edit details</button></div>`, 760);
+}
+
+/* ---------------- EDITOR ---------------- */
+JXS.edState = {}; JXS.edInsp = true; JXS.edSel = null;
+function jxSecEditor(j) {
+  const key = jxSecKey(j), live = jxLive(j);
+  const an = JXS.an = analyze(j, live, jxDraftText(j)); an.jid = j.id;
+  if (!an.cfg) { JXS.sec[j.id] = "full"; return jxConfig(j); }
+  const cfg = an.cfg, R = j.registry, cr = jxOpenCr(j);
+  const val = jxSecGet(cfg, key);
+  if (val === undefined) { JXS.sec[j.id] = "screen:" + cfg.screens[0].id; return jxSecEditor(j); }
+  const item = (k, label, sub) => `<button class="jx-secbtn ${k === key ? "on" : ""}" data-jx="sec" data-k="${k}"><span><b>${esc(label)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span></button>`;
+  const stOpts = jxEdStateOpts(cfg, key), stCur = JXS.edState[j.id] || "";
+  $("jxTab").innerHTML = `
+    <div class="jx-edtop">
+      <div id="jxSum" class="jx-sum"></div>
+      <div class="jx-edtop-act">
+        <span class="jx-undo"><button class="btn btn-sm" data-jx="undo" id="jxUndo" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button><button class="btn btn-sm" data-jx="redo" id="jxRedo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button></span>
+        <button class="btn btn-sm" data-jx="reset" ${cr ? "disabled" : ""}>Discard</button>
+        <button class="btn btn-primary btn-sm" data-jx="submit" id="jxSubmit">${cr ? "In review" : "Submit for review"}</button>
+      </div>
+    </div>
+    <div class="jx-ed">
+      <nav class="jx-seclist" aria-label="Parts of the journey">
+        <div class="jx-panel-sec">Screens</div>
+        ${cfg.screens.map((s, i) => item("screen:" + s.id, `${i + 1}. ${s.title}`, R.screens[s.id] && R.screens[s.id].kind !== "ui" ? (R.screens[s.id].kind === "system" ? "Automatic" : "Partner screen") : "")).join("")}
+        <div class="jx-panel-sec">Journey</div>
+        ${item("settings", "Settings")}${item("theme", "Theme")}${(cfg.commonStates || []).length ? item("shared", "Shared screens") : ""}
+        <button class="jx-secbtn adv" data-jx="sec" data-k="full"><span><b>{ } Full JSON</b></span></button>
+      </nav>
+      <section class="jx-edmain">
+        <div class="jx-sechead"><b>${esc(jxSecLabel(cfg, key))}</b><span class="mono cell-sub" style="margin:0">${key.startsWith("screen:") ? `screens › ${esc(key.slice(7))}` : key === "shared" ? "commonStates" : esc(key)}</span></div>
+        <form class="jx-ai-bar" data-jxform="ai" autocomplete="off"><span class="jx-ai-ico" aria-hidden="true">✦</span><input id="jxAiIn" placeholder="Describe a change, e.g. remove the FAQ about joining fees" aria-label="Describe a change" ${cr ? "disabled" : ""}><button class="btn btn-primary btn-sm" type="submit" ${cr ? "disabled" : ""}>Make change</button></form>
+        <div id="jxAiOut"></div>
+        <div class="jx-code" style="height:560px"><div class="jx-gutter" id="jxSecGut"></div><div class="jx-tawrap"><div class="jx-hl" id="jxSecHl"><div></div></div><textarea class="jx-ta" id="jxSecTa" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="JSON for ${esc(jxSecLabel(cfg, key))}" ${cr ? "readonly" : ""}>${esc(JSON.stringify(val, null, 2))}</textarea><div class="jx-hl-lbl" id="jxSecLbl"><div></div></div></div></div><div id="jxHlTip" class="jx-hl-tip" hidden></div>
+        <div id="jxSecErr" class="jx-insp-err" role="alert"></div>
+        <div id="jxSecChecks"></div>
+      </section>
+      <aside class="jx-edside">
+        <div class="jx-phonebar">
+          <button class="btn btn-sm jx-insp-btn ${JXS.edInsp ? "on" : ""}" data-jx="ed-insp" aria-pressed="${JXS.edInsp}" title="Click any part of the phone to jump to its JSON"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h7M3 3v7M21 3h-7M21 3v7M3 21h7M3 21v-7"/><path d="m13 13 8 3-3.5 1.5L16 21z"/></svg> Inspect</button>
+          ${stOpts.length > 1 ? `<select class="select jx-stsel" data-jxsel="edstate" aria-label="Screen state">${stOpts.map(([v, l]) => `<option value="${esc(v)}" ${v === stCur ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>` : ""}
+        </div>
+        <div class="jx-secphone ${JXS.edInsp ? "jx-insp" : ""}" id="jxSecPhone"></div>
+        ${JXS.edInsp ? `<div class="cell-sub jx-insp-hint">Click any part of the phone to jump to its JSON.</div>` : ""}
+      </aside>
+    </div>`;
+  const ta = $("jxSecTa");
+  jxHist(j);
+  ta.addEventListener("input", () => { jxSecGutter(j); clearTimeout(JXS.timer); JXS.timer = setTimeout(() => jxSecApply(j, true), 300); });
+  ta.addEventListener("scroll", () => { $("jxSecGut").scrollTop = ta.scrollTop; jxHlScroll(); });
+  ta.addEventListener("mousemove", jxHlTip); ta.addEventListener("mouseleave", () => { $("jxHlTip").hidden = true; });
+  ta.addEventListener("input", () => { $("jxSecHl").firstChild.innerHTML = ""; $("jxSecLbl").firstChild.innerHTML = ""; JXS.hl = []; });
+  ta.addEventListener("keydown", e => {
+    const k = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && (k === "z" || k === "y")) { e.preventDefault(); (k === "y" || e.shiftKey) ? jxRedo(j) : jxUndo(j); return; }
+    if (e.key === "Tab" && !ta.readOnly) { e.preventDefault(); const s = ta.selectionStart; ta.setRangeText("  ", s, ta.selectionEnd, "end"); ta.dispatchEvent(new Event("input")); } });
+  jxSecRefresh(j);
+}
+// states the phone beside the editor can show for this section
+function jxEdStateOpts(cfg, key) {
+  const shared = (cfg.commonStates || []).map(x => ["__common:" + x.id, `Shared ${JX_STATE_NAME[x.type].toLowerCase()} · ${x.title}`]);
+  if (key === "shared") return shared;
+  if (!key.startsWith("screen:")) return [];
+  const s = cfg.screens.find(x => x.id === key.slice(7)) || {};
+  return [["", "Screen"], ...(s.states || []).map(x => [x.id, `${JX_STATE_NAME[x.type]} · ${x.title}`]), ...shared];
+}
+function jxSecRefresh(j, keepText) {
+  const an = JXS.an, key = jxSecKey(j), ta = $("jxSecTa"); if (!ta || !an.cfg) return;
+  if (!keepText) { const t = JSON.stringify(jxSecGet(an.cfg, key), null, 2); if (ta.value !== t) { const st = ta.scrollTop; ta.value = t; ta.scrollTop = st; } $("jxSecErr").textContent = ""; }
+  jxSecGutter(j);
+  const cr = jxOpenCr(j), text = jxDraftText(j), changed = text !== jxLiveText(j) && !jxEq(an.cfg, jxLive(j));
+  const nB = an.blocks.length, nW = an.warns.length, n = an.items.length;
+  $("jxSum").innerHTML = cr ? `<span class="cell-sub" style="margin:0">Read only while ${cr.id} is in review</span>`
+    : !changed && !nB ? `<span class="cell-sub" style="margin:0">No changes yet</span>`
+    : `<b>${n} change${n === 1 ? "" : "s"}</b>${nW ? `<span class="jx-pill r-warn">${nW} to confirm</span>` : ""}${nB ? `<span class="jx-pill r-lock">${nB} not allowed</span>` : ""}`;
+  const sub = $("jxSubmit");
+  sub.disabled = !!cr || !changed || nB > 0;
+  sub.title = cr ? "A change request is already in review" : !changed ? "Make a change first" : nB ? "Fix the changes that aren't allowed" : "Send to Hyperface for review";
+  jxUndoState(j);
+  if (cr) { $("jxUndo").disabled = true; $("jxRedo").disabled = true; }
+  document.querySelectorAll(".jx-secbtn[data-k]").forEach(b => {
+    const k = b.dataset.k; if (k === "full") return;
+    const its = jxSecItems(an, k), old = b.querySelector(".jx-secdot"); if (old) old.remove();
+    if (its.length) { const s = document.createElement("span"); s.className = "jx-secdot " + (its.some(i => i.sev === "block") ? "e" : its.some(i => i.sev === "warn") ? "w" : "ok"); b.appendChild(s); }
+  });
+  // phone
+  const ph = $("jxSecPhone");
+  if (ph) {
+    let sid = key.startsWith("screen:") ? key.slice(7) : an.cfg.screens[0].id, st = JXS.edState[j.id] || "";
+    if (key === "shared" && !st && (an.cfg.commonStates || []).length) st = "__common:" + an.cfg.commonStates[0].id;
+    if (st && !jxEdStateOpts(an.cfg, key).some(o => o[0] === st)) st = "";
+    ph.innerHTML = jxPhone(j, an.cfg, sid, cr ? null : an.marks, st || undefined);
+  }
+  $("jxSecChecks").innerHTML = "";
+  jxSecHighlight(j);
+}
+// a click on the phone (Inspect on) opens that part's section and selects its JSON
+function jxMcPathSec(cfg, p) {
+  const sc = p[0] === "screens" ? cfg.screens[p[1]] : null;
+  const key = p[0] === "commonStates" ? "shared" : p[0] === "settings" ? "settings" : "screen:" + sc.id;
+  const needles = p[0] === "commonStates" ? [`"id": "${cfg.commonStates[p[1]].id}"`] : p[0] === "settings" ? [`"${p[1]}"`]
+    : p[2] === "fields" ? ['"fields"', `"id": "${sc.fields[p[3]].id}"`] : p[2] === "states" ? ['"states"', `"id": "${sc.states[p[3]].id}"`]
+    : p[2] === "faqs" ? ['"faqs"', ...Array(p[3] + 1).fill('"q"')] : [`"${p[2]}"`];
+  return { key, needles };
+}
+function jxSelectBlock(line) {
+  const ta = $("jxSecTa"); if (!ta) return;
+  const L = ta.value.split("\n"); let a = line - 1;
+  if (a > 0 && /"(id|q)":/.test(L[a]) && /^\s*\{\s*$/.test(L[a - 1])) a--;
+  let b = a; const ind = L[a].match(/^\s*/)[0].length;
+  if (/[\[{]\s*$/.test(L[a])) { for (let k = a + 1; k < L.length; k++) { if (L[k].match(/^\s*/)[0].length === ind && /^\s*[\]}]/.test(L[k])) { b = k; break; } } }
+  let s = 0; for (let i = 0; i < a; i++) s += L[i].length + 1;
+  let e = s; for (let i = a; i <= b; i++) e += L[i].length + (i < b ? 1 : 0);
+  ta.focus({ preventScroll: true }); ta.setSelectionRange(s, e); ta.scrollTop = Math.max(0, (a - 4) * 20); $("jxSecGut").scrollTop = ta.scrollTop; jxHlScroll();
+}
+document.addEventListener("click", e => {
+  if (!JXS.edInsp || JXS.pv) return;
+  const el = e.target.closest && e.target.closest("#jxSecPhone [data-ip]"); if (!el) return;
+  e.preventDefault(); e.stopPropagation();
+  const r = parseHash(), j = r.name === "journey" ? jxJ(r.id) : null; if (!j || !JXS.an || !JXS.an.cfg) return;
+  const p = JSON.parse(el.dataset.ip), cfg = JXS.an.cfg, { key, needles } = jxMcPathSec(cfg, p);
+  if (key !== jxSecKey(j)) {
+    if (jxFlush(j) === false) return toast("Fix the JSON on this screen first.", "bad");
+    JXS.sec[j.id] = key;
+    if (p[2] !== "states" && p[0] !== "commonStates") JXS.edState[j.id] = "";
+  }
+  if (p[2] === "states") JXS.edState[j.id] = cfg.screens[p[1]].states[p[3]].id;
+  if (p[0] === "commonStates") JXS.edState[j.id] = "__common:" + cfg.commonStates[p[1]].id;
+  JXS.edSel = p; jxSecEditor(j);
+  jxSelectBlock(jxLocate($("jxSecTa").value, needles));
+}, true);
+document.addEventListener("change", e => {
+  const s = e.target.closest && e.target.closest("[data-jxsel]"); if (!s) return;
+  const r = parseHash(), j = r.name === "journey" ? jxJ(r.id) : null;
+  if (s.dataset.jxsel === "user") { if (j && $("jxSecTa") && jxFlush(j) === false) { s.value = JXS.userId; return toast("Fix the JSON on this screen first.", "bad"); } JXS.userId = s.value; const u = jxUser(j); toast(`Now acting as ${u.name} (${u.org === "hf" ? "Hyperface" : u.orgName}).`); route(); }
+  else if (s.dataset.jxsel === "edstate" && j) { JXS.edState[j.id] = s.value; JXS.edSel = null; jxSecRefresh(j, true); }
+});
+
+/* ---------------- CHANGES HIGHLIGHTED IN THE JSON ----------------
+   Instead of a list of change tags, each changed object is tinted in the editor itself:
+   green = allowed, amber = confirm on submit, red = not allowed. A short label sits on the
+   object's first line; hovering it shows the full message. Removed lines get a red marker. */
+const JX_HL_LH = 20, JX_HL_PAD = 10;
+/* object-level diff: which objects/values of the section changed vs live, mapped to editor lines */
+function jxHlPrint(v) {             // same text as JSON.stringify(v, null, 2), plus the line range of every path
+  const lines = [], rng = {};
+  const put = (val, ind, path, prefix, last) => {
+    const pad = " ".repeat(ind), comma = last ? "" : ",", s = lines.length, key = JSON.stringify(path);
+    if (val && typeof val === "object" && (Array.isArray(val) ? val.length : Object.keys(val).length)) {
+      const arr = Array.isArray(val), ks = arr ? val.map((_, i) => i) : Object.keys(val);
+      lines.push(pad + prefix + (arr ? "[" : "{"));
+      ks.forEach((k, i) => put(val[k], ind + 2, path.concat(k), arr ? "" : JSON.stringify(k) + ": ", i === ks.length - 1));
+      lines.push(pad + (arr ? "]" : "}") + comma);
+    } else lines.push(pad + prefix + JSON.stringify(val) + comma);
+    rng[key] = [s, lines.length - 1];
+  };
+  put(v, 0, [], "", true);
+  return { text: lines.join("\n"), rng };
+}
+const jxHlIdOf = o => o && typeof o === "object" && !Array.isArray(o) ? (o.id ?? o.q ?? o.key ?? null) : null;
+function jxHlDiffVal(live, cur, path, out) {
+  const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  if (eq(live, cur)) return;
+  const isObj = x => x && typeof x === "object" && !Array.isArray(x);
+  if (Array.isArray(live) && Array.isArray(cur)) {
+    const keyed = cur.concat(live).every(x => jxHlIdOf(x) !== null);
+    if (keyed) {
+      const liveIds = live.map(jxHlIdOf), curIds = cur.map(jxHlIdOf);
+      const keptLive = liveIds.filter(id => curIds.includes(id)), keptCur = curIds.filter(id => liveIds.includes(id));
+      cur.forEach((x, i) => {
+        const id = curIds[i], li = liveIds.indexOf(id);
+        if (li < 0) out.push({ path: path.concat(i), kind: "added" });
+        else if (!eq(live[li], x)) out.push({ path: path.concat(i), kind: "changed" });
+        else if (keptLive.indexOf(id) !== keptCur.indexOf(id)) out.push({ path: path.concat(i), kind: "moved" });
+      });
+      live.forEach((x, li) => {
+        if (curIds.includes(liveIds[li])) return;
+        let after = -1; for (let k = li - 1; k >= 0; k--) { const c = curIds.indexOf(liveIds[k]); if (c >= 0) { after = c; break; } }
+        out.push({ path, kind: "removed", after, id: liveIds[li], label: x.label || x.title || x.q || liveIds[li] });
+      });
+    } else {
+      const A = live.map(x => JSON.stringify(x)), B = cur.map(x => JSON.stringify(x)), n = A.length, m = B.length;
+      const dp = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+      for (let i = n - 1; i >= 0; i--) for (let k = m - 1; k >= 0; k--) dp[i][k] = A[i] === B[k] ? dp[i + 1][k + 1] + 1 : Math.max(dp[i + 1][k], dp[i][k + 1]);
+      let i = 0, k = 0;
+      while (i < n || k < m) {
+        if (i < n && k < m && A[i] === B[k]) { i++; k++; }
+        else if (k < m && (i >= n || dp[i][k + 1] >= dp[i + 1][k])) { out.push({ path: path.concat(k), kind: "added" }); k++; }
+        else { out.push({ path, kind: "removed", after: k - 1, label: typeof live[i] === "string" ? live[i] : "" }); i++; }
+      }
+    }
+    return;
+  }
+  if (isObj(live) && isObj(cur) && path.length < 1) {   // the section's own keys: go one level in
+    Object.keys(cur).forEach(k => { if (!(k in live)) out.push({ path: path.concat(k), kind: "added" }); else jxHlDiffVal(live[k], cur[k], path.concat(k), out); });
+    Object.keys(live).forEach(k => { if (!(k in cur)) out.push({ path, kind: "removed", after: -2, label: k }); });
+    return;
+  }
+  if (isObj(live) && isObj(cur) && Object.values(cur).some(Array.isArray)) {   // nested object holding lists (e.g. eligibility): go in
+    Object.keys(cur).forEach(k => { if (!(k in live)) out.push({ path: path.concat(k), kind: "added" }); else jxHlDiffVal(live[k], cur[k], path.concat(k), out); });
+    return;
+  }
+  out.push({ path, kind: "changed" });
+}
+function jxSecHighlight(j) {
+  const ta = $("jxSecTa"), lay = $("jxSecHl"), lbl = $("jxSecLbl"); if (!ta || !lay) return;
+  JXS.hl = [];
+  const key = jxSecKey(j), an = JXS.an, val = an && an.cfg ? jxSecGet(an.cfg, key) : undefined;
+  if (val === undefined || JSON.stringify(val, null, 2) !== ta.value) { lay.firstChild.innerHTML = ""; lbl.firstChild.innerHTML = ""; return; }
+  const P = jxHlPrint(val), liveVal = jxSecGet(jxLive(j), key), out = [];
+  if (liveVal !== undefined) jxHlDiffVal(liveVal, val, [], out);
+  const KIND = { added: "Added", changed: "Changed", moved: "Moved" };
+  const units = [], rems = [];
+  out.forEach(d => {
+    if (d.kind === "removed") {
+      const r = P.rng[JSON.stringify(d.path)]; if (!r) return;
+      let at;
+      if (d.after === -2) at = r[1];
+      else if (d.after < 0) at = r[0] + 1;
+      else { const ar = P.rng[JSON.stringify(d.path.concat(d.after))]; at = ar ? ar[1] + 1 : r[1]; }
+      rems.push({ at, id: d.id, label: d.label, sev: "ok", msgs: [{ sev: "ok", msg: `Removed${d.label ? ": " + d.label : ""}` }] });
+      return;
+    }
+    const r = P.rng[JSON.stringify(d.path)]; if (!r) return;
+    units.push({ s: r[0], e: r[1], kind: d.kind, sev: "ok", msgs: [] });
+  });
+  const rank = { ok: 0, warn: 1, block: 2 };
+  jxSecItems(an, key).forEach(it => {
+    const loc = it.loc || [];
+    let u = rems.find(r => (r.id && loc.includes(`"id": "${r.id}"`)) || (r.label && (it.msg.includes(`"${r.label}"`) || it.msg.includes(`"${r.id}"`))));
+    if (!u) {
+      const ln = jxSecLine(ta.value, key, it) - 1;
+      u = units.filter(x => ln >= x.s && ln <= x.e).sort((a, b) => (a.e - a.s) - (b.e - b.s))[0];
+      if (!u) { if (it.sev === "ok" && ln <= 0) return; u = { s: Math.max(0, ln), e: Math.max(0, ln), kind: "changed", sev: "ok", msgs: [] }; units.push(u); }
+    }
+    if (rank[it.sev] > rank[u.sev]) u.sev = it.sev;
+    if (u.msgs.length === 1 && u.msgs[0].msg.startsWith("Removed")) u.msgs = [];
+    u.msgs.push({ sev: it.sev, msg: it.msg, why: it.sev !== "ok" ? it.why : "" });
+  });
+  units.forEach(u => { if (!u.msgs.length) u.msgs.push({ sev: "ok", msg: `${KIND[u.kind]} compared with the live version.` }); });
+  JXS.hl = units.concat(rems.map(r => ({ s: Math.max(0, r.at - 1), e: Math.max(0, r.at - 1), sev: r.sev, msgs: r.msgs, del: true })));
+  const top = i => JX_HL_PAD + i * JX_HL_LH;
+  const label = u => u.sev === "block" ? "Not allowed" : u.sev === "warn" ? "Confirm on submit" : KIND[u.kind];
+  const sevCls = s => s === "ok" ? "ok" : s;
+  lay.firstChild.innerHTML = units.map(u => `<div class="jx-hl-u ${sevCls(u.sev)}" style="top:${top(u.s)}px;height:${(u.e - u.s + 1) * JX_HL_LH}px"></div>`).join("")
+    + rems.map(r => `<div class="jx-hl-del ${r.sev}" style="top:${top(r.at) - 1}px"></div>`).join("");
+  lbl.firstChild.innerHTML = units.map(u => `<span class="jx-hl-l ${sevCls(u.sev)}" style="top:${top(u.s) + 2}px">${label(u)}</span>`).join("")
+    + rems.map(r => `<span class="jx-hl-l del ${r.sev}" style="top:${top(r.at) - 8}px">${r.sev === "block" ? "Not allowed: removed" : r.sev === "warn" ? "Removed · confirm" : "Removed"}</span>`).join("");
+  const g = $("jxSecGut");
+  if (g) { const cls = {}; JXS.hl.forEach(u => { if (u.sev === "block" || u.sev === "warn") { const k = u.del ? u.e + 1 : u.s; cls[k] = cls[k] === "e" || u.sev === "block" ? "e" : "w"; } });
+    [...g.children].forEach((d, i) => { if (!d.textContent) return; d.className = cls[i] || ""; }); }
+  jxHlScroll();
+}
+function jxHlScroll() {
+  const ta = $("jxSecTa"); if (!ta) return;
+  const y = `translate(${-ta.scrollLeft}px,${-ta.scrollTop}px)`, yOnly = `translateY(${-ta.scrollTop}px)`;
+  if ($("jxSecHl")) $("jxSecHl").firstChild.style.transform = y;
+  if ($("jxSecLbl")) $("jxSecLbl").firstChild.style.transform = yOnly;
+}
+function jxHlTip(e) {
+  const ta = e.currentTarget, tip = $("jxHlTip"); if (!tip) return;
+  const r = ta.getBoundingClientRect(), line = Math.floor((e.clientY - r.top + ta.scrollTop - JX_HL_PAD) / JX_HL_LH);
+  const u = (JXS.hl || []).find(x => line >= x.s && line <= x.e);
+  if (!u) { tip.hidden = true; return; }
+  tip.innerHTML = u.msgs.map(m => `<div class="${m.sev}"><b>${{ ok: "Allowed", warn: "Confirm on submit", block: "Not allowed", del: "Removed" }[m.sev]}</b> ${esc(m.msg)}${m.why ? `<small>${esc(m.why)}</small>` : ""}</div>`).join("");
+  tip.hidden = false;
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - 340) + "px"; tip.style.top = (e.clientY + 16) + "px";
+}
+
+/* ---------------- SUBMIT FOR REVIEW ---------------- */
+function jxSubmit(j) {
+  if (jxOpenCr(j)) return toast("A change request is already in review.", "bad");
+  const text = jxDraftText(j), an = analyze(j, jxLive(j), text), live = j.versions[0], nv = (live?.v || 0) + 1;
+  if (!an.cfg) return toast("Fix the JSON syntax first.", "bad");
+  if (an.blocks.length) { toast("Fix the changes that aren't allowed first.", "bad"); return; }
+  const u = jxUser(j);
+  jxModal(`<div class="modal-head"><div><h2>Submit for review</h2><div class="cell-sub">${esc(jxTitle(j))} · ${an.items.length} change${an.items.length === 1 ? "" : "s"} · becomes v${nv} when approved</div></div><button class="btn btn-sm" data-jx="close-modal">✕</button></div>
+    <div class="jx-modal-body">
+      ${an.warns.length ? `<div class="jx-panel-sec">Confirm ${an.warns.length} change${an.warns.length === 1 ? "" : "s"}</div>${an.warns.map((w, i) => `<label class="jx-ack"><input type="checkbox" data-ack="${i}"><span><b style="font-weight:600">${esc(w.msg)}</b><br><span class="cell-sub" style="display:block;margin:2px 0">${esc(w.why)}</span>${esc(w.ack || "I understand the impact.")}</span></label>`).join("")}` : ""}
+      ${an.oks.length ? `<div class="jx-panel-sec">Allowed changes</div>${an.oks.map(it => `<div class="jx-change"><span class="k r-ok" title="Rule ${it.code}">${JX_RULES[it.code]}</span><span>${esc(it.msg)}</span></div>`).join("")}` : ""}
+      <div class="jx-panel-sec">What changed and why <span style="color:var(--hf-red)">*</span></div>
+      <textarea class="input" id="jxNote" rows="3" style="font:inherit;width:100%;max-width:none;resize:vertical" placeholder="For example: new landing headline for the Diwali campaign"></textarea>
+      <div class="note">A Hyperface checker reviews this before anything goes live${u.org === "hf" ? ", and it can't be you" : ""}. Editing is locked while it's in review; you can withdraw it to keep editing. Applicants keep seeing ${live ? "v" + live.v : "nothing"} until it's approved.</div>
+    </div>
+    <div class="modal-foot"><span class="cell-sub" id="jxSubHint" style="margin:0"></span><button class="btn" data-jx="close-modal" style="margin-left:auto">Cancel</button><button class="btn btn-primary" id="jxSend" data-jx="mc-send" disabled>Submit for review</button></div>`, 680);
+  const check = () => {
+    const acks = [...document.querySelectorAll("[data-ack]")], ok = acks.every(a => a.checked), note = ($("jxNote").value || "").trim().length >= 5;
+    $("jxSend").disabled = !(ok && note);
+    $("jxSubHint").textContent = !ok ? `Confirm ${acks.filter(a => !a.checked).length} more` : !note ? "Add a short note" : "";
+  };
+  document.querySelectorAll("[data-ack]").forEach(a => a.onchange = check); $("jxNote").oninput = check; check();
+}
+function jxMcSend(j) {
+  const an = analyze(j, jxLive(j), jxDraftText(j)), note = $("jxNote").value.trim();
+  const cr = { id: "CR-" + (++JX_CR_SEQ), v: (j.versions[0]?.v || 0) + 1, status: "in_review", maker: jxUser(j), checker: null, at: Date.now(), note, comment: "", config: jxClone(an.cfg), acks: an.warns.map(w => w.msg) };
+  (j.crs = j.crs || []).unshift(cr);
+  closeExport(); toast(`${cr.id} sent to Hyperface for review. Editing is locked until it's approved or rejected.`, "ok"); route();
+}
+
+/* ---------------- REVIEW ---------------- */
+function jxMcReview(j, crId) {
+  const cr = (j.crs || []).find(c => c.id === crId); if (!cr) return;
+  const u = jxUser(j), block = jxReviewBlock(j, cr, u), open = cr.status === "in_review";
+  const base = open ? jxLive(j) : null, text = cr.config ? JSON.stringify(cr.config, null, 2) : null;
+  const an = open && text ? analyze(j, base, text) : null;
+  const diff = an ? jxLineDiff(JSON.stringify(base, null, 2), text) : null;
+  jxModal(`<div class="modal-head"><div><h2>${cr.id}${cr.v && cr.status !== "rejected" ? ` · ${cr.status === "approved" ? "published as" : "becomes"} v${cr.v}` : ""} ${jxCrBadge(cr)}</h2>
+      <div class="cell-sub">Maker: ${jxWho(cr.maker)} · submitted ${showDT(cr.at)}${cr.checker ? ` · Checker: ${jxWho(cr.checker)}` : ""}</div></div><button class="btn btn-sm" data-jx="close-modal">✕</button></div>
+    <div class="jx-modal-body">
+      <div class="jx-panel-sec" style="margin-top:0">Maker's note</div><div class="jx-quote">${esc(cr.note)}</div>
+      ${cr.status === "rejected" || (cr.comment && !open) ? `<div class="jx-panel-sec">Checker's comment</div><div class="jx-quote ${cr.status === "rejected" ? "bad" : ""}">${esc(cr.comment || "No comment")}</div>` : ""}
+      ${an ? `<div class="jx-panel-sec">Changes compared with live v${j.versions[0]?.v}</div>
+        ${an.items.map(it => `<div class="jx-change"><span class="k ${it.sev === "warn" ? "r-warn" : it.sev === "block" ? "r-lock" : "r-ok"}" title="Rule ${it.code}">${JX_RULES[it.code]}</span><span>${esc(it.msg)}${it.sev === "warn" ? ` <span class="badge b-amber" style="margin-left:4px">Maker confirmed</span>` : ""}</span></div>`).join("") || `<div class="cell-sub">No differences.</div>`}
+        ${diff ? `<details class="jx-ai-diff"><summary>View JSON changes (${diff.filter(x => x[0] === "+" || x[0] === "-").length} lines)</summary><pre style="max-height:300px">${diff.map(([k, l]) => `<span class="d${k === "+" ? "a" : k === "-" ? "r" : k === "…" ? "g" : ""}">${k === "…" ? "  ⋯" : esc(k + " " + l)}</span>`).join("\n")}</pre></details>` : ""}
+        <button class="btn btn-sm" data-jx="mc-sim" data-cr="${cr.id}" style="margin-top:10px">▶ Simulate this version</button>` : ""}
+      ${open ? `<div class="jx-panel-sec">Comment ${block ? "" : `<span class="cell-sub" style="display:inline;font-weight:400;text-transform:none;letter-spacing:0">(required to reject)</span>`}</div>
+        <textarea class="input" id="jxRvNote" rows="3" style="font:inherit;width:100%;max-width:none;resize:vertical" placeholder="Tell the maker what to fix, or add a note for the record" ${block ? "disabled" : ""}></textarea>
+        <div class="jx-insp-err" id="jxRvErr"></div>
+        ${block ? `<div class="note warn">${esc(block)}</div>` : `<div class="note">Approving publishes v${cr.v} straight away; the server checks the rules again first. Rejecting sends it back to ${esc(cr.maker.name)} with your comment, and their draft is kept.</div>`}` : ""}
+    </div>
+    <div class="modal-foot"><button class="btn" data-jx="close-modal" style="margin-left:auto">Close</button>
+      ${open && !block ? `<button class="btn btn-danger-ghost" data-jx="mc-reject" data-cr="${cr.id}">Reject</button><button class="btn btn-primary" data-jx="mc-approve" data-cr="${cr.id}">Approve and publish v${cr.v}</button>` : ""}</div>`, 820);
+}
+function jxMcDecide(j, crId, ok) {
+  const cr = j.crs.find(c => c.id === crId), u = jxUser(j), note = ($("jxRvNote").value || "").trim();
+  if (!jxCanReview(j, cr, u)) return toast(jxReviewBlock(j, cr, u), "bad");
+  if (!ok && note.length < 5) { $("jxRvErr").textContent = "Add a comment so the maker knows what to fix."; $("jxRvNote").focus(); return; }
+  if (ok) {
+    const an = analyze(j, jxLive(j), JSON.stringify(cr.config, null, 2));
+    if (an.blocks.length) return toast("The server found a change that isn't allowed. Reject it instead.", "bad");
+    const nv = jxPublish(j, cr.config, cr.note);
+    j.versions[0].by = cr.maker.email; j.versions[0].checker = u.name;
+    Object.assign(cr, { status: "approved", v: nv, checker: u, decidedAt: Date.now(), comment: note });
+    closeExport(); toast(`${cr.id} approved. v${nv} is live; new applications use it from now.`, "ok");
+  } else {
+    Object.assign(cr, { status: "rejected", checker: u, decidedAt: Date.now(), comment: note });
+    JXS.drafts[j.id] = JSON.stringify(cr.config, null, 2);
+    closeExport(); toast(`${cr.id} rejected. ${cr.maker.name} sees your comment and can edit the draft again.`, "info");
+  }
+  route();
+}
+
+/* ---------------- HISTORY ---------------- */
+function jxVersions(j) {
+  const u = jxUser(j), crs = j.crs || [];
+  $("jxTab").innerHTML = `
+    <div class="jx-panel-sec" style="margin-top:0">Change requests</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Request</th><th>Status</th><th>Maker</th><th>Checker</th><th>Note</th><th style="text-align:right">Action</th></tr></thead>
+      <tbody>${crs.length ? crs.map(c => `<tr>
+        <td><b>${c.id}</b><div class="cell-sub">${showDT(c.at)}</div></td>
+        <td>${jxCrBadge(c)}${c.status === "approved" ? `<div class="cell-sub">Published as v${c.v}</div>` : ""}</td>
+        <td>${jxWho(c.maker)}</td>
+        <td>${c.checker ? jxWho(c.checker) + (c.decidedAt ? `<div class="cell-sub">${ago(c.decidedAt)}</div>` : "") : `<span class="cell-sub">Waiting</span>`}</td>
+        <td style="white-space:normal;max-width:300px">${esc(c.note)}${c.status === "rejected" ? `<div class="cell-sub" style="color:var(--hf-red-text)">Rejected: ${esc(c.comment)}</div>` : ""}</td>
+        <td style="text-align:right"><button class="btn btn-sm ${jxCanReview(j, c, u) ? "btn-primary" : ""}" data-jx="mc-review" data-cr="${c.id}">${jxCanReview(j, c, u) ? "Review" : "View"}</button></td>
+      </tr>`).join("") : `<tr><td colspan="6" class="empty">No change requests yet.</td></tr>`}</tbody>
+    </table></div>
+    <div class="jx-panel-sec" style="margin-top:22px">Versions</div>
+    ${j.versions.length ? `<div class="table-wrap"><table>
+      <thead><tr><th>Version</th><th>Status</th><th>Published</th><th>Maker</th><th>Approved by</th><th style="text-align:right">Actions</th></tr></thead>
+      <tbody>${j.versions.map((v, i) => `<tr class="${i === 0 ? "jx-ver-now" : ""}">
+        <td><b>v${v.v}</b></td>
+        <td>${i === 0 ? `<span class="badge b-green"><span class="dot"></span>Live</span>` : `<span class="badge b-grey">Previous</span>`}</td>
+        <td>${showDT(v.at)}<div class="cell-sub">${ago(v.at)}</div></td>
+        <td>${esc(jxShortUser(v.by))}</td><td>${esc(v.checker || "—")}</td>
+        <td style="text-align:right;white-space:nowrap">${i < j.versions.length - 1 ? `<button class="btn btn-sm" data-jx="vdiff" data-v="${v.v}">What changed</button>` : ""} ${i > 0 ? `<button class="btn btn-sm" data-jx="restore" data-v="${v.v}">Restore</button>` : ""}</td>
+      </tr>`).join("")}</tbody>
+    </table></div>` : `<div class="cell-sub">No version published yet.</div>`}
+    <div class="note">Every change goes live only after a Hyperface checker approves it. Only the live version and the one before it are kept; restoring the previous one also goes through review.</div>`;
+}
+
+/* ---------------- SIMULATE JOURNEY ----------------
+   Opens the journey in a new tab as a clickable prototype. Screens are pre-rendered from the
+   config being simulated (draft, live or a change request); the flow graph drives the order,
+   and the person picks which way each decision goes. */
+function jxSimHtml(j, cfg, label) {
+  const R = j.registry, flow = R.flow || jxDefaultFlow(cfg), apb = jxIsApb(j);
+  const keepSel = JXS.edSel; JXS.edSel = null;
+  const screens = {};
+  cfg.screens.forEach(s => {
+    if (!R.screens[s.id]) return;
+    screens[s.id] = { title: s.title, html: jxPhone(j, cfg, s.id, null), kind: R.screens[s.id].kind,
+      states: [...(s.states || []).map(x => ({ id: x.id, type: x.type, title: x.title, html: jxPhone(j, cfg, s.id, null, x.id) })),
+               ...(cfg.commonStates || []).map(x => ({ id: "__common:" + x.id, type: x.type, title: x.title, shared: true, html: jxPhone(j, cfg, s.id, null, "__common:" + x.id) }))] };
+  });
+  JXS.edSel = keepSel;
+  const color = cfg.theme && /^#[0-9a-f]{6}$/i.test(cfg.theme.primaryColor) ? cfg.theme.primaryColor : "#1a6ce8";
+  const shell = body => apb ? `<div class="phone"><div class="phone-in apb apb-full"><div class="apb-status"><b>9:41</b><span>▂▄▆ ◠ ▭</span></div><div class="ph-body" style="display:flex;align-items:center;justify-content:center">${body}</div></div></div>`
+    : `<div class="phone"><div class="phone-in"><div class="ph-bar"><span>‹</span><span style="flex:1">${esc(jxP(j).client)}</span></div><div class="ph-body" style="display:flex;align-items:center;justify-content:center">${body}</div></div></div>`;
+  const tpl = {
+    sys: shell(`<div class="${apb ? "apb-state" : "ph-state"}"><div class="ph-spin" style="border-top-color:${color}"></div><h3 class="ph-title" style="text-align:center;font-size:17px">{{t}}</h3><p class="ph-sub" style="text-align:center">{{n}}</p></div>`),
+    endok: shell(`<div class="${apb ? "apb-state" : "ph-state"}"><div class="apb-ico" style="background:#ecfdf3;color:#079455;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 14px">✓</div><h3 class="ph-title" style="text-align:center;font-size:17px">{{t}}</h3><p class="ph-sub" style="text-align:center">End of the journey</p></div>`),
+    endbad: shell(`<div class="${apb ? "apb-state" : "ph-state"}"><div class="apb-ico err ph-ico err" style="margin:0 auto 14px">✕</div><h3 class="ph-title" style="text-align:center;font-size:17px">{{t}}</h3><p class="ph-sub" style="text-align:center">End of the journey</p></div>`),
+  };
+  const css = [...document.querySelectorAll("style")].map(s => s.textContent).join("\n");
+  const D = { title: jxTitle(j), label, flow, screens, tpl };
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simulate · ${esc(jxTitle(j))}</title>
+<style>${css}</style>
+<style>
+body.sim{margin:0;background:#f2f4f7;font-family:Inter,system-ui,sans-serif;color:#344054;min-height:100vh}
+.sim-h{display:flex;align-items:center;gap:12px;padding:12px 22px;background:#fff;border-bottom:1px solid #eaecf0;flex-wrap:wrap}
+.sim-h h1{font-size:16px;margin:0;color:#101828}.sim-h .tag{font-size:12px;padding:2px 8px;border-radius:12px;background:#f4f3ff;color:#5925dc;border:1px solid #d9d6fe}
+.sim-h .sp{flex:1}.sim-h small{color:#667085;font-size:12px}
+.sim-m{display:grid;grid-template-columns:1fr 340px;gap:24px;max-width:1100px;margin:24px auto;padding:0 20px;align-items:start}
+.sim-stage{display:flex;justify-content:center}
+.sim-stage .apb-cta,.sim-stage .ph-cta,.sim-stage .apb-back,.sim-stage .ph-bar>span:first-child{cursor:pointer}
+.sim-stage .apb-cta:hover,.sim-stage .ph-cta:hover{filter:brightness(1.15)}
+.sim-stage [contenteditable]{outline:none;min-width:40px;display:inline-block}
+.sim-stage .apb-chk{cursor:pointer}.sim-stage .apb-chk.off{background:#fff!important;color:transparent!important;border:1.5px solid #98a2b3}
+.sim-p{background:#fff;border:1px solid #eaecf0;border-radius:14px;padding:16px;position:sticky;top:16px}
+.sim-p h4{margin:14px 0 6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#667085}.sim-p h4:first-child{margin-top:0}
+.sim-p .now{font-weight:600;color:#101828;font-size:15px}
+.sim-p button.c{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;font:inherit;font-size:13px;cursor:pointer;color:#344054}
+.sim-p button.c:hover{border-color:#1570ef;background:#eff8ff}.sim-p button.c.on{border-color:#1570ef;background:#eff8ff;color:#175cd3;font-weight:600}
+.sim-p .dec{background:#fffaeb;border:1px solid #fedf89;border-radius:10px;padding:10px 12px}
+.sim-p ol{margin:0;padding-left:20px;font-size:12.5px;color:#475467;max-height:220px;overflow:auto}.sim-p li{margin:2px 0}
+.sim-p .row{display:flex;gap:8px;margin-top:14px}.sim-p .row button{flex:1;padding:8px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;font:inherit;font-size:13px;cursor:pointer}
+.sim-p .row button:disabled{opacity:.45;cursor:default}
+.sim-note{font-size:12px;color:#667085;margin-top:10px;line-height:1.45}
+@media(max-width:820px){.sim-m{grid-template-columns:1fr}.sim-p{position:static}}
+</style></head>
+<body class="sim">
+<header class="sim-h"><h1>Journey simulator</h1><span>${esc(jxTitle(j))}</span><span class="tag">${esc(label)}</span><span class="sp"></span><small>Simulated: sample data, no APIs are called</small></header>
+<main class="sim-m"><div class="sim-stage" id="stage"></div><aside class="sim-p" id="panel"></aside></main>
+<script>
+const D = ${JSON.stringify(D).replace(/</g, "\\u003c")};
+let stack, view, past, trail, timer;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fill = (t, v) => t.replace("{{t}}", esc(v.t || "")).replace("{{n}}", esc(v.n || ""));
+function snap() { return { stack: stack.map(f => ({ items: f.items, i: f.i })), view, trail: trail.slice() }; }
+function start() { clearTimeout(timer); stack = [{ items: D.flow, i: 0 }]; past = []; trail = []; view = null; advance(); }
+function findPath(items, sid) {
+  for (let k = 0; k < items.length; k++) { const it = items[k];
+    if (it.s === sid) return [{ items, i: k }];
+    if (it.d) for (const b of it.br) { const r = findPath(b.items, sid); if (r) return [{ items, i: k + 1 }, ...r]; } }
+  return null;
+}
+function go(v) { if (view) past.push(snap()); view = v; if (v.kind !== "state" && v.kind !== "loading") trail.push(v.kind === "screen" ? D.screens[v.sid].title : v.label); render(); }
+function advance() {
+  for (;;) {
+    const top = stack[stack.length - 1];
+    if (!top) return go({ kind: "end", label: "Journey complete", tone: "ok" });
+    if (top.i >= top.items.length) { stack.pop(); continue; }
+    const it = top.items[top.i++];
+    if (it.s) { if (!D.screens[it.s]) continue; return go({ kind: "screen", sid: it.s, note: it.note }); }
+    if (it.sys) return go({ kind: "sys", label: it.sys, note: it.note });
+    if (it.d) return go({ kind: "decision", label: it.d, sub: it.sub, br: it.br.map(b => b.l) , it });
+    if (it.end) return go({ kind: "end", label: it.end, tone: it.tone || "bad", state: it.state, sid: lastSid() });
+    if (it.goto) { const sid = Object.keys(D.screens).find(id => it.goto.toLowerCase().includes(D.screens[id].title.toLowerCase())); const p = sid && findPath(D.flow, sid); if (p) { stack = p; continue; } return go({ kind: "end", label: it.goto, tone: "info" }); }
+  }
+}
+function lastSid() { for (let k = past.length - 1; k >= 0; k--) if (past[k].view && past[k].view.sid) return past[k].view.sid; return Object.keys(D.screens)[0]; }
+function choose(k) { const it = view.it; stack.push({ items: it.br[k].items, i: 0 }); trail[trail.length - 1] += " → " + it.br[k].l; advance(); }
+function back() { clearTimeout(timer); const p = past.pop(); if (!p) return; stack = p.stack; view = p.view; trail = p.trail; render(); }
+function showState(id) { const st = D.screens[view.sid || view.base].states.find(x => x.id === id); go({ kind: "state", sid: view.sid || view.base, st }); }
+function proceed() {
+  if (view.kind === "state") { back(); return; }
+  const s = D.screens[view.sid], ld = s && s.states.find(x => x.type === "loader" && !x.shared);
+  if (ld && view.kind === "screen") { go({ kind: "loading", sid: view.sid, st: ld }); timer = setTimeout(() => { const p = past.pop(); stack = p.stack; view = p.view; trail = p.trail; advance(); }, 900); return; }
+  advance();
+}
+function render() {
+  clearTimeout(timer);
+  const v = view, stage = $("stage");
+  if (v.kind === "screen") stage.innerHTML = D.screens[v.sid].html;
+  else if (v.kind === "state" || v.kind === "loading") stage.innerHTML = v.st.html;
+  else if (v.kind === "sys") { stage.innerHTML = fill(D.tpl.sys, { t: v.label, n: v.note || "Automatic step" }); timer = setTimeout(advance, 1300); }
+  else if (v.kind === "decision") stage.innerHTML = fill(D.tpl.sys, { t: v.label, n: v.sub || "Choose an outcome on the right" });
+  else if (v.kind === "end") { const st = v.state && D.screens[v.sid] && D.screens[v.sid].states.find(x => x.id === "__common:" + v.state); stage.innerHTML = st ? st.html : fill(v.tone === "ok" ? D.tpl.endok : D.tpl.endbad, { t: v.label }); }
+  stage.querySelectorAll(".apb-in:not(.pre) > span:first-child, .ph-input:not(.pre) > span:first-child").forEach(e => { if (!e.closest(".dashed")) e.contentEditable = "true"; });
+  const S = v.sid && D.screens[v.sid];
+  $("panel").innerHTML = \`
+    <h4>Now showing</h4><div class="now">\${esc(v.kind === "screen" ? S.title : v.kind === "state" || v.kind === "loading" ? v.st.title : v.label)}</div>
+    <div class="sim-note">\${v.kind === "screen" ? (v.note ? esc(v.note) + ". " : "") + "Tap the button on the phone to continue." : v.kind === "sys" ? "Automatic step. Moving on…" : v.kind === "loading" ? "Loader for this screen." : v.kind === "state" ? "Tap the button on the phone to go back to the screen." : v.kind === "end" ? "The journey ends here." : ""}</div>
+    \${v.kind === "decision" ? \`<h4>What happens?</h4><div class="dec">\${v.br.map((l, k) => \`<button class="c" data-c="\${k}">\${esc(l)}</button>\`).join("")}</div>\` : ""}
+    \${v.kind === "sys" ? \`<button class="c" data-skip>Skip ›</button>\` : ""}
+    \${(v.kind === "screen" || v.kind === "state") && S && S.states.length ? \`<h4>Show a state on this screen</h4>\${S.states.map(x => \`<button class="c \${v.st && v.st.id === x.id ? "on" : ""}" data-st="\${esc(x.id)}">\${x.type === "loader" ? "⟳" : x.type === "warning" ? "!" : "✕"} \${esc(x.title)}\${x.shared ? " · shared" : ""}</button>\`).join("")}\` : ""}
+    <h4>Path so far</h4><ol>\${trail.map(t => \`<li>\${esc(t)}</li>\`).join("")}</ol>
+    <div class="row"><button data-back \${past.length ? "" : "disabled"}>← Back</button><button data-restart>↺ Restart</button></div>\`;
+}
+document.addEventListener("click", e => {
+  const t = e.target, P = t.closest("#panel");
+  if (P) {
+    const c = t.closest("[data-c]"), st = t.closest("[data-st]");
+    if (c) choose(+c.dataset.c); else if (st) showState(st.dataset.st); else if (t.closest("[data-back]")) back(); else if (t.closest("[data-restart]")) start(); else if (t.closest("[data-skip]")) advance();
+    return;
+  }
+  if (!t.closest("#stage")) return;
+  if (t.closest(".apb-chk")) { t.closest(".apb-chk").classList.toggle("off"); return; }
+  if (t.closest(".apb-back, .ph-bar > span:first-child")) { back(); return; }
+  const cta = t.closest(".apb-cta, .ph-cta"); if (!cta) return;
+  if (cta.classList.contains("ghost") || cta.textContent.trim().toLowerCase() === "cancel") { back(); return; }
+  if (view.kind === "screen" || view.kind === "state") proceed();
+  else if (view.kind === "end") start();
+});
+start();
+<\/script></body></html>`;
+}
+function jxSimulate(j, cfg, label) {
+  const html = jxSimHtml(j, cfg, label);
+  let w = null; try { w = window.open("", "_blank"); } catch (e) { w = null; }
+  if (w && w.document) { w.document.open(); w.document.write(html); w.document.close(); toast("Simulator opened in a new tab."); return; }
+  // pop-ups blocked: open it full screen in this page instead
+  let o = $("jxSimRoot"); if (!o) { o = document.createElement("div"); o.id = "jxSimRoot"; document.body.appendChild(o); }
+  o.innerHTML = `<div class="jx-simov"><button class="btn btn-sm" data-jx="sim-close">✕ Close simulator</button><iframe title="Journey simulator"></iframe></div>`;
+  o.querySelector("iframe").srcdoc = html;
+}
+function jxSimFor(j, crId) {
+  if (crId) { const c = j.crs.find(x => x.id === crId); return jxSimulate(j, c.config, `${c.id} · v${c.v} in review`); }
+  if (JXS.an && JXS.an.jid === j.id && $("jxSecTa") && jxFlush(j) === false) return toast("Fix the JSON on this screen first.", "bad");
+  const an = analyze(j, jxLive(j), jxDraftText(j));
+  if (jxDirty(j) && an.cfg) return jxSimulate(j, an.cfg, jxOpenCr(j) ? `${jxOpenCr(j).id} · in review` : "Your draft · not live");
+  jxSimulate(j, jxLive(j), j.versions[0] ? `Live v${j.versions[0].v}` : "Setup version");
+}
+
+/* ---------------- EVENTS ---------------- */
+document.addEventListener("click", e => {
+  const t = e.target;
+  const g = t.closest && t.closest('[data-jxg="sim"]');
+  if (g) { closeRowMenu(); const j = jxJ(g.dataset.id); if (j) jxSimFor(j); return; }
+  const b = t.closest && t.closest("[data-jx]"); if (!b) return;
+  const a = b.dataset.jx; if (!/^(mc-|ed-|sim-)/.test(a)) return;
+  if (a === "sim-close") { $("jxSimRoot").innerHTML = ""; return; }
+  const r = parseHash(), j = r.name === "journey" ? jxJ(r.id) : null; if (!j) return;
+  if (a === "mc-details") jxMcDetails(j);
+  else if (a === "mc-sim") jxSimFor(j, b.dataset.cr);
+  else if (a === "mc-send") jxMcSend(j);
+  else if (a === "mc-review") jxMcReview(j, b.dataset.cr);
+  else if (a === "mc-approve") jxMcDecide(j, b.dataset.cr, true);
+  else if (a === "mc-reject") jxMcDecide(j, b.dataset.cr, false);
+  else if (a === "mc-withdraw") { const cr = jxOpenCr(j); cr.status = "withdrawn"; cr.decidedAt = Date.now(); toast(`${cr.id} withdrawn. You can keep editing the draft.`, "info"); route(); }
+  else if (a === "mc-dismiss") { JXS.dismissed = JXS.dismissed || {}; JXS.dismissed[b.dataset.cr] = 1; route(); }
+  else if (a === "mc-restore") {
+    if (jxOpenCr(j)) return toast("A change request is already in review.", "bad");
+    const v = j.versions.find(x => x.v === +b.dataset.v); JXS.drafts[j.id] = JSON.stringify(v.config, null, 2);
+    const cr = { id: "CR-" + (++JX_CR_SEQ), v: j.versions[0].v + 1, status: "in_review", maker: jxUser(j), checker: null, at: Date.now(), note: `Restore v${v.v}`, comment: "", config: jxClone(v.config), acks: [] };
+    j.crs.unshift(cr); closeExport(); toast(`${cr.id} sent for review. v${v.v} is restored once a Hyperface checker approves it.`, "ok"); route();
+  }
+  else if (a === "ed-insp") { JXS.edInsp = !JXS.edInsp; JXS.edSel = null; jxSecEditor(j); }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("jxSimRoot") && $("jxSimRoot").innerHTML) { $("jxSimRoot").innerHTML = ""; } });
 
 seedJobs();
 route();
